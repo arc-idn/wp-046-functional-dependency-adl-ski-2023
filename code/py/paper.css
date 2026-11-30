@@ -1,0 +1,13 @@
+/* Paper typography and simple, square-corner exhibits. */
+#title-block-header h1.title {font-family:Georgia,serif!important;font-size:36px!important;line-height:1.16!important;font-weight:700!important;text-wrap:balance}
+#title-block-header p.subtitle {font-family:Georgia,serif!important;font-size:20px!important;line-height:1.35!important;text-wrap:balance}
+#title-block-header .quarto-title-meta {order:2}
+.edition-line {margin:0 0 1.8rem;font-family:Arial,sans-serif}
+.quarto-float-caption {color:#303b47;font-size:12px;line-height:1.5}
+h1,h2,h3,h4 {font-family:Georgia,serif}
+#refs {font-size:13px;line-height:1.5}
+main.content :is(table,th,td){border-radius:0!important}
+@media(max-width:767px){#title-block-header h1.title{font-size:28px!important}#title-block-header p.subtitle{font-size:18px!important}}
+
+#refs .csl-entry, #refs a {overflow-wrap:anywhere}
+@media(max-width:767px){#title-block-header .quarto-title-meta{display:block}#title-block-header .quarto-title-meta > div{margin-top:12px}}

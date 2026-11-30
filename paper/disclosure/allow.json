@@ -1,0 +1,22 @@
+{
+ "tree": [
+  [
+   "code/py/engine_functional_dependency.py",
+   "4 household",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/04_methods.qmd",
+   "two waves because people",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "two waves because people",
+   "tic cohort follows age bands across the",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

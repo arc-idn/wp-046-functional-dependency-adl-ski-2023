@@ -1,0 +1,13 @@
+# Data still required
+
+Six data gaps limit the analysis, and each gap has a specific remedy. First, the survey asks the caregiver question only of the severely and totally dependent, so no source identifies carers for people in the mild and moderate bands. A caregiver module for every dependent respondent, or every respondent needing help with at least one activity, would fill the gap and allow estimation of the share of all dependent people with no carer.
+
+Second, SKI 2023 asks people aged 60 and over no general outpatient or inpatient question. A general attendance question answered by older people themselves would allow an overall visit rate by dependency band. The question would show whether the fall in review attendance reflects fewer visits overall or fewer visits for the diagnosed condition.
+
+Third, the released data contain no wealth quintile, expenditure total or asset index, so the economic-status rows of the published tables cannot be reproduced. The analysis therefore ranks people by education. Releasing a household wealth index or expenditure data to construct one would allow a wealth-related concentration index and a direct test of whether the group with no carer is poorer.
+
+Fourth, household composition in the SKI 2023 sample differs from Susenas estimates. Treating household shares as national estimates would require calibrating the roster to Susenas margins or documenting the difference in sampling.
+
+Fifth, repeated cross-sections cannot follow the same people. A panel following older people with the same Barthel items would separate ageing from period effects, show how many people move between bands and show whether dependency precedes or follows a diagnosis.
+
+Sixth, the two waves use different scoring rules, and the published change between waves is mostly a threshold effect. Both waves should be released with item-level responses and scoring documented in the same terms. Future waves should report the Barthel score on one scale with one published threshold.

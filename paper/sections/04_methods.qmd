@@ -1,0 +1,45 @@
+# Methods
+
+## Case definition and dependency bands {#sec-bands}
+
+The bands follow chapter 8 of the Survei Kesehatan Indonesia (SKI 2023) national report. Barthel bands are independent at 80 or more out of 100, mildly dependent at 60 to 79, moderately dependent at 40 to 59, severely dependent at 20 to 39 and totally dependent below 20. Dependency means a score below 80, the complement of the published independent band. Severe or total dependency means a score below 40. The analysis calculated three other thresholds on the same ten answers to show how much the definition matters. One definition uses counts and ignores the score (@tbl-case-definitions). Riskesdas 2018 classified a person as independent only at the full score, so the wave comparison applies each rule to both surveys.
+
+```{python}
+#| label: tbl-case-definitions
+#| tbl-cap: "Four thresholds on the same ten Barthel answers. The published rule is the first row, and the fourth counts anyone who has lost a single point anywhere. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; unweighted and weighted percentages."
+# M.4 Case definitions and the dependency bands: table. Four thresholds on the same ten answers.
+# Reads outputs/results_case_definitions.csv.
+cd = read("results_case_definitions.csv")
+tbl(cd, unit="person", basis="weighted and unweighted")
+```
+
+
+## Measures {#sec-measures}
+
+The Barthel Index scores ten activities of daily living, covering bowel control, bladder control, grooming, toilet use, feeding, transfer between bed and chair, mobility on level ground, dressing, stairs and bathing. A response below the item maximum indicates any dependency in an activity, and a score of zero indicates full inability. Grooming and bathing each score out of 5 and allow only two responses, help or no help, so neither item can show partial help.
+
+Following the published definition, the Washington Group measure counts severe difficulty or complete inability in seeing, hearing or walking, with any aid the person uses. Respondents reported whether a doctor had ever diagnosed hypertension, diabetes, heart disease, stroke, asthma, chronic kidney disease or cancer. The count includes only the seven noncommunicable conditions, all with the same reference period. Recent infectious diagnoses cover one month for diarrhoea and acute respiratory infection and one year for other infections, so the analysis never adds infectious and noncommunicable diagnoses together. The twenty-item Self-Reporting Questionnaire screens for emotional distress and is positive at six or more symptoms [@beusenberg1994].
+
+The analysis measures care seeking using SKI 2023 questions for older people. SKI 2023 asks no general outpatient or inpatient question of people aged 60 and over. The analysis therefore uses visits to a dental professional in the past year, medicine and antibiotics bought without a prescription, traditional health care, and household inpatient admission and facility use. The survey asks three review questions only of people already diagnosed with hypertension, diabetes or stroke. Two further items cover antihypertensive medication and haemodialysis. The analysis measures each household indicator at household level and assigns the value to each member. The survey asks only the severely and totally dependent about the primary caregiver.
+
+The analysis derives household type from the full roster. An older person lives alone, with older people only, with children only (no member aged 18 to 59 and at least one under 18) or with at least one adult aged 18 to 59.
+
+## Weighting and inference {#sec-inference}
+
+Weighted estimates use the survey's individual population weight. Inference is design-based, with primary sampling units nested in strata and standard errors from Taylor linearisation of the ratio estimator [@lumley2004]. The analysis pools the `{python} dcn("single_unit_strata_aged_60_plus")` strata with a single sampling unit among people aged 60 and over into one collapsed stratum, the standard conservative treatment. Pooling makes intervals slightly wider than under a fully specified design. The 95 per cent confidence intervals use the design-based standard error.
+
+## Internal consistency and inequality {#sec-inequality}
+
+The Barthel battery's internal consistency is described by Cronbach's alpha and each activity's corrected correlation with the sum for the other nine. Both measures use unweighted item points parsed from complete responses [@cronbach1951]. A weighted concentration index summarises inequality in dependency, with a negative value when an outcome is concentrated among the less advantaged [@wagstaff1991]. The released files contain no wealth quintile, expenditure total or asset index, so the analysis uses the seven-step education ladder, weighted and fractionally ranked. Education differs from household wealth, and the concentration index is education-related and not wealth-related.
+
+## Variation between places and the ecological check {#sec-variation}
+
+The analysis divides the variance of individual dependency into components between provinces, between districts within provinces and between people within districts. District-level analyses include only districts with at least 30 respondents aged 60 and over, because districts below the threshold give unusable intervals. The ecological check compares the record-level association between low education and dependency with the district-level association. Low education means no schooling or incomplete primary schooling. The analysis splits districts at the median share with low education. A within-province placebo shuffles education within each province 200 times with a fixed seed and recomputes the district-level ratio. The check addresses the risk of associations at aggregate level differing from associations at individual level [@robinson1950].
+
+## Comparison of two waves {#sec-waves-method}
+
+The analysis derives the 2018 measure from the 2018 microdata using the 2018 response format and reproduces the 2018 report before comparing waves. The analysis then applies both band rules to both waves, so the change in independence can be divided into the part reflecting the scoring rule and the part reflecting changes among older people. A synthetic cohort follows age bands across the two waves because people aged 60 to 64 in 2018 belong to the same birth cohort as people aged 65 to 69 in 2023. The dispersion analysis includes provinces with at least 50 respondents aged 60 and over in each wave. Both analyses use repeated cross-sections and do not follow the same people as a panel.
+
+## Denominators and missing data {#sec-denominators}
+
+Every table states the denominator of the estimates. Item non-response is zero on the Barthel battery, so the analysis uses no imputation or completeness weighting. The analysis of the distress screen and travel time includes only respondents with a complete answer. The analysis is cross-sectional, so each relationship between dependency and diagnosis, care seeking or household structure is an association measured at one moment.

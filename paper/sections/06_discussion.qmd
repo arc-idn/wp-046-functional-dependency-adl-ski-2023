@@ -1,0 +1,81 @@
+# Discussion
+
+## Principal findings {#sec-principal}
+
+About one in twenty Indonesians aged 60 and over depends on another person for at least one daily activity, and `{python} n("dependent_severe_pct", 2)` per cent are severely or totally dependent. Dependency is `{python} n("dependent_any_pct", 2)` per cent across the older population and rises from `{python} age("60-69")` per cent at ages 60 to 69 to `{python} age("90+")` per cent at ages 90 and over. Stroke ranks highest for dependency because `{python} n("ncd_most_dependency_pct", 2)` per cent of people diagnosed with stroke are dependent, while people with recorded hypertension are only `{python} cond("Hypertension", "Ratio to the population figure")` times as likely to be dependent as older people overall.
+
+Dependent older people use less routine care and more hospital care. Among people with the same diagnosis, review attendance falls as dependency deepens, while household inpatient admission rises. The household does not appear to be the barrier, because puskesmas use is similar in households with and without a dependent member, and travel time does not differ. Close family care for `{python} n("carer_closest_family_pct", 2)` per cent of the severely and totally dependent, trained and clinical carers together care for `{python} calc("trained carer and nurse together", V("carer_trained_elder_carer_pct") + V("carer_nurse_pct"))` per cent, and `{python} n("carer_no_one_pct", 2)` per cent have no carer. Education marks a gradient in dependency. Place accounts for only `{python} calc("variance between provinces and districts", V("var_between_prov") + V("var_between_dist"))` per cent of the variation in individual dependency. The published rise in independence between 2018 and 2023 is a threshold effect.
+
+## Comparison with other studies and earlier ARC analyses {#sec-comparison}
+
+A study used measures of activities of daily living, instrumental activities and mobility to describe functional limitation trends and disparities among adults aged 45 and over in six Asia-Pacific countries, including Indonesia [@ishida2025]. The measures differ from the Barthel Index in content and age range, so the study’s figures are not directly comparable with the prevalence reported here. The Barthel Index measures dependency on another person. The estimate of `{python} n("dependent_any_pct", 2)` per cent uses a score below 80 to define dependency among people aged 60 and over.
+
+The small share of variation between places differs from the intraclass correlation of about 16.2 per cent across municipalities for functional status among older people in an Indonesian study of age-related disability [@puspitasari2023]. The study estimated the correlation with a multilevel logistic model of the national socioeconomic survey. The present analysis partitions the variance of a binary dependency indicator in a single survey. The two analyses use different outcomes, data and variance scales, so the figures measure different quantities. In both analyses, most variation lies within municipalities or districts.
+
+The pattern of family care agrees with studies of informal care in Indonesia. Among older people needing care in the Indonesia Family Life Survey, spouses were the usual primary carers of men and adult children the usual primary carers of women [@yiengprugsawan2022]. A cross-national study found the same division between the sexes in Indonesia and three other countries [@jain2023]. SKI 2023 records the closest family as one category, so the survey cannot distinguish spouses from children. The caregiver item also gives the share of the severely and totally dependent who report no carer at all.
+
+Three earlier ARC analyses examine the same population from different perspectives (@tbl-arc-works). The comparison shows where each source is informative and where SKI 2023 provides evidence unavailable from claims and household surveys.
+
+```{python}
+#| label: tbl-arc-works
+#| tbl-cap: "Earlier ARC analyses of the same population and the contribution of the present analysis. Source: ARC analyses of functional limitation and household support, of the patient journey and avoidable admissions, and of socioeconomic inequalities in functional limitation."
+# Earlier ARC analyses of the same population beside the present analysis (typed text, no file).
+tbl(pd.DataFrame([
+    ["Functional limitation, household support and potential long-term-care need",
+     "Riskesdas 2018 Barthel plus IFLS5 helper block",
+     "Dependency and household support, 2018 wave",
+     "The present analysis extends that work to SKI 2023, as the earlier analysis proposed. The caregiver evidence in the earlier analysis comes from a different survey and from a structural proxy, whereas here the caregiver item sits in the same file as the dependency measure. The earlier analysis benchmarks the household composition of SKI 2023 with Susenas March, and the household quantities here are counted on the same full roster."],
+    ["Patient journey, avoidable admissions and the long-term-care benefit case",
+     "JKN claims 2015 to 2024",
+     "Patient journey and avoidable admissions, no functional measure at all",
+     "The present analysis cites and does not repeat that work. The earlier analysis finds that the oldest reach services least while arriving at hospital with the most avoidable diagnoses. The present analysis finds the same shape where function is measured, and the group with no carer supplies a possible mechanism that claims cannot see."],
+    ["Socioeconomic inequalities in functional limitation",
+     "Susenas 2018 to 2023, Washington Group",
+     "Socioeconomic inequality in functional limitation, adults 18 and over",
+     "The earlier analysis uses a different instrument and age range and has no caregiver item and no Barthel Index. The present analysis quantifies how far the two instruments disagree in the same people, which bears directly on how the two analyses should be read together."],
+], columns=["Work", "Source", "What it measures", "Relation to the present analysis"]),
+    unit="work", basis="not applicable")
+```
+
+
+Four contributions extend the three earlier analyses. The Barthel Index and caregiver item appear in one dataset, so dependency and caregiving measures refer to the same person without linkage across surveys. The analysis links comorbidity directly to functional status and compares care seeking by functional status. Claims data cannot compare care seeking by functional status because claims lack a functional measure. The two-wave comparison shows differences in the scales behind the published 2018 and 2023 dependency figures. The different scales matter when studies place the figures in a series. The province mapping resolves a discrepancy because the shifted label column in the published table explains why three earlier ARC analyses used different province mappings for SKI 2023.
+
+## Interpretation by hypothesis {#sec-hypotheses}
+
+The first hypothesis, that dependency rises steeply with age, is supported. Dependency roughly doubles with each decade and exceeds a quarter among people aged 90 and over, and the severe and total share follows the same pattern at a lower level.
+
+The results support the second hypothesis, that the instruments identify overlapping but different groups. Only about a fifth of people flagged by either instrument are flagged by both, and the Washington Group items identify more people at every age up to 89. A personal care benefit and an assistive device programme therefore have different target populations. Neither instrument alone describes both populations.
+
+The third hypothesis, that stroke carries more dependency per case than hypertension, is supported by a large margin. The relationship may run both ways because dependency after stroke is a known consequence of stroke and because dependent people may be more likely to receive a stroke diagnosis through hospital contact. The cross-section cannot distinguish the two explanations. Hypertension, the commonest diagnosis, is a weak marker of dependency, and asthma carries the least excess.
+
+The fourth hypothesis, that care seeking falls as dependency deepens, is supported for individual outpatient indicators and review of diagnosed conditions, while the household inpatient indicator moves in the opposite direction. The pattern is consistent with an access barrier at the level of the older person rather than the household, since household facility use and travel time to the nearest puskesmas do not differ between bands. The data do not identify the barrier. Mobility, the need for a companion, cost and the older person's own choices are all consistent with the pattern.
+
+The fifth hypothesis, that family members provide most care and that a small group has nobody, is supported. The group without a carer is small and the estimate rests on few respondents, but the pattern is consistent across education, coverage, residence and household structure. The near absence of diagnoses suggests the group is invisible to services rather than healthy.
+
+The results support the sixth hypothesis, that dependency is higher among less educated older people and that most variation lies between individuals. Education reflects cumulative advantage over a lifetime rather than current means, and the concentration index measures education-related inequality rather than wealth-related inequality. The district comparison shows how aggregation can remove an individual-level association, so conclusions about places from district averages would understate the role of education.
+
+The results support the seventh hypothesis, that the apparent rise in independence between 2018 and 2023 largely reflects the threshold. The cohort comparison shows ageing and period effects of similar size and opposite sign, so two waves cannot reliably establish a national trend in dependency.
+
+## Limitations {#sec-limitations}
+
+Eight limits qualify the conclusions. Only the two most dependent bands receive the caregiver question. The survey cannot identify carers for the `{python} n("band_mild_pct", 2)` per cent of older people in the mild band or the `{python} n("band_moderate_pct", 2)` per cent in the moderate band. The survey therefore cannot estimate the share of all dependent people with no carer. Household structure serves only as a structural proxy for the middle bands.
+
+Household composition differs between SKI 2023 and the Susenas estimates. On the full roster, SKI 2023 finds far more older people without a working-age co-resident and far more living alone than Susenas March 2023 does in the same year. Every household share therefore describes the SKI 2023 sample. An earlier ARC analysis reports household quantities as measured and after calibration to Susenas margins. The present analysis uses no calibration, so no household level is a national estimate.
+
+The no-carer group rests on `{python} t("results_caregiver", "Primary caregiver", "No one", "N", 0)` respondents. Every figure for the group carries wide uncertainty, so the profile is best read as a consistent pattern across many characteristics rather than a set of precise estimates.
+
+Diagnoses are self-reported and mediated by a doctor. A diagnosis reflects service contact as much as disease, so the near absence of diagnoses in the no-carer group is read as invisibility rather than good health.
+
+SKI 2023 has no general utilisation question for people aged 60 and over. The survey does not ask the age group about outpatient or inpatient attendance in the past year, whereas Susenas asks about attendance and claims data record attendance directly. Care-seeking indicators come from narrower items and the household block, so the analysis cannot estimate an overall outpatient visit rate.
+
+The released data contain no wealth measure. The published economic-status rows cannot be reproduced. Education serves as a proxy for socioeconomic position, and the concentration index measures education-related inequality rather than wealth-related inequality.
+
+The calculation of design-based intervals pools `{python} dcn("single_unit_strata_aged_60_plus")` single-unit strata. Pooling is the standard conservative treatment and gives slightly wider intervals than a fully specified design would give.
+
+The study is cross-sectional. Every reported relationship between dependency and diagnosis, care seeking or household structure is an association measured at one moment. The cohort diagonal provides the only longitudinal comparison, a single step between two waves.
+
+## Implications for long-term-care policy and monitoring {#sec-implications}
+
+A long-term-care benefit in Indonesia would start from family care and very little formal provision. The benefit would first target people with the strongest claim, the severely and totally dependent people with nobody at home. A clinical marker can screen efficiently for a benefit with a fixed budget because a stroke diagnosis identifies a small group with very high dependency. Social markers such as education, coverage and rural residence identify who may struggle to reach the benefit once available. Facility-based programmes, such as hypertension or diabetes reviews, will reach dependent older people less well than independent older people. Home-based care programmes therefore fit the attendance pattern better than programmes that wait for people to attend.
+
+The choice of instrument determines who a programme counts. The Washington Group items best serve programmes for assistive devices and accessible services, and the Barthel Index best serves programmes paying for another person's time. A single monitoring figure for both would mislead. Monitoring should use one band rule for every wave because the published change between 2018 and 2023 is mostly a threshold effect. Monitoring should add a question on who provides care and a general attendance question for people aged 60 and over.

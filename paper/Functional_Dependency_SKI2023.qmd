@@ -1,0 +1,168 @@
+---
+title: "Functional Dependency Among Indonesians Aged 60 and Over"
+subtitle: "Diagnosed conditions, care seeking, informal caregiving and social gradients in the Indonesia Health Survey 2023, with Riskesdas 2018 as the second wave"
+author: "ARC Research Center, Aging Chronic Disease"
+date: "2026-11-27"
+date-format: "[Edition 13,] D MMMM YYYY"
+pagetitle: "Functional Dependency and Long-Term-Care Need, SKI 2023 | ARC Institute"
+---
+
+```{python}
+#| include: false
+# Rebuild step. By default the report reads the estimates already written to outputs/ (written by the same
+# engine, py/engine_functional_dependency.py); ARC_REBUILD=1 repeats cleaning, banding, estimation and the check
+# with the published tables from the survey files first (about 8 to 10 minutes). A failure stops the render,
+# so the report is never drawn from half-written outputs. The survey files are read-only (ARC_DATAVERSE).
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+if os.environ.get("ARC_REBUILD") == "1" or not Path("outputs/_numbers.json").exists():
+    for script in ["py/engine_functional_dependency.py", "py/design_constants.py", "py/make_figs.py"]:
+        run = subprocess.run([sys.executable, script], capture_output=True, text=True)
+        if run.returncode != 0:
+            raise RuntimeError(f"{script} failed:\n{run.stdout[-2000:]}\n{run.stderr[-2000:]}")
+```
+
+```{python}
+#| include: false
+# Setup: paths, the outputs of the analysis and the table and figure helpers.
+# Reads outputs/_numbers.json (every number quoted in the prose), outputs/anchor.json and
+# outputs/waves/anchor_2018.json; py/make_figs.py supplies the figures (imported as F) and
+# py/_arc/arc_report.py the table, box and big-number helpers.
+import sys, json
+from pathlib import Path
+
+ROOT = Path(".")          # the report's own folder, analysis/ (root.dir is set by Quarto)
+sys.path.insert(0, str((ROOT / "py" / "_arc").resolve()))
+sys.path.insert(0, str((ROOT / "py").resolve()))
+from arc_report import peta_pilar, big_nums, tbl, box, unit_badge, fig_caption
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib_inline.backend_inline import set_matplotlib_formats
+set_matplotlib_formats("svg")
+import make_figs as F
+
+pd.set_option("display.max_colwidth", None)
+OUT = ROOT / "outputs"
+N = json.loads((OUT / "_numbers.json").read_text())
+A = json.loads((OUT / "anchor.json").read_text())
+A18 = json.loads((OUT / "waves" / "anchor_2018.json").read_text())
+
+def read(name):
+    return pd.read_csv(OUT / name)
+
+# Plain-word labels for the columns of the analytic tables; a call can override any of them with rename=.
+_tbl_plain = tbl
+TABLE_LABELS = {
+    "n": "N", "n_event": "N dependent", "weighted_n": "Weighted N dependent",
+    "weighted_total": "Weighted N in group", "pct": "Dependent %", "se_pct": "Standard error of %",
+    "ci_lo": "CI low", "ci_hi": "CI high", "severe_pct": "Severe or total %",
+    "severe_ci_lo": "Severe or total CI low", "severe_ci_hi": "Severe or total CI high",
+    "independent_pct": "Independent %", "dependent_pct": "Dependent %",
+    "barthel_dependent_pct": "Barthel dependent %",
+    "mean": "Mean", "sd": "Standard deviation", "median": "Median",
+    "p25": "25th percentile", "p75": "75th percentile",
+    "age_band": "Age band", "sex": "Sex", "urban": "Residence", "marital": "Marital status",
+    "work": "Work status", "prov": "Province", "district_id": "District code",
+    "hh_type": "Household type", "edu": "Education", "insurance": "Health coverage",
+    "ncd_group": "Number of diagnoses", "band": "Dependency band",
+}
+
+def tbl(df, *args, rename=None, **kwargs):
+    labels = {c: TABLE_LABELS[c] for c in df.columns if c in TABLE_LABELS}
+    labels.update(rename or {})
+    return _tbl_plain(df, *args, rename=labels, **kwargs)
+
+def show(fig):
+    plt.show()
+
+BAND_ORDER = ["Independent", "Mild", "Moderate", "Severe", "Total"]
+
+BAND_ORDER = ["Independent", "Mild", "Moderate", "Severe", "Total"]
+
+# Number register and text helpers (py/paper_text.py): every number in the prose passes through these.
+from paper_text import *   # noqa: F401,F403
+from arc_figcode import figure_code
+import os
+
+
+def code_of(name):
+    """The code that draws a figure, printed folded under the figure only when ARC_SHOW_CODE is 1."""
+    if os.environ.get("ARC_SHOW_CODE") == "1":
+        figure_code(name)
+
+
+def fig_caption(*args, **kwargs):
+    """The notes under each figure are carried by the figure's own caption in this edition."""
+    return None
+
+
+# Short lookups for the tables the prose quotes most often.
+def age(band, col="pct", dp=2):
+    return t("results_by_age", "age_band", band, col, dp)
+
+
+def item(activity, col, dp=2):
+    return t("results_items", "Activity", activity, col, dp)
+
+
+def cond(condition, col, dp=2):
+    return t("results_ncd_prevalence", "Condition", condition, col, dp)
+
+
+def ut(indicator, band, dp=2):
+    return t("results_utilisation_by_band", "Indicator", indicator, band, dp)
+
+
+def edu(level, col="pct", dp=2):
+    return t("results_by_edu", "edu", level, col, dp)
+```
+
+```{python}
+#| include: false
+# The statements below the tables rest on interval overlaps and ranks; stop the render if a rerun ever makes one untrue.
+assert float(T("results_no_workingage_by_band", "band", "Total", "ci_hi")) < float(T("results_no_workingage_by_band", "band", "Mild", "ci_lo"))
+_big = ["With working age adults", "Lives alone", "Older people only, two or more"]
+assert max(T("results_by_hhtype", "hh_type", h, "ci_lo") for h in _big) < min(T("results_by_hhtype", "hh_type", h, "ci_hi") for h in _big)
+assert T("results_ecological_check", "Estimate", "District level join, districts split at the median share with low education", "Risk ratio") > \
+    T("results_ecological_check", "Estimate", "Within province placebo, 97.5th percentile", "Risk ratio")
+assert T("results_ncd_prevalence", "Condition", "Asthma", "Ratio to the population figure") == min(
+    T("results_ncd_prevalence", "Condition", c, "Ratio to the population figure") for c in ["Hypertension", "Diabetes", "Heart disease", "Stroke", "Asthma", "Chronic kidney disease", "Cancer"])
+```
+
+{{< include sections/00_abstract.qmd >}}
+
+{{< include sections/01_introduction.qmd >}}
+
+{{< include sections/02_framework.qmd >}}
+
+{{< include sections/03_data.qmd >}}
+
+{{< include sections/04_methods.qmd >}}
+
+{{< include sections/05_results.qmd >}}
+
+{{< include sections/06_discussion.qmd >}}
+
+{{< include sections/07_data_required.qmd >}}
+
+{{< include sections/08_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/09_appendix.qmd >}}
+
+{{< include sections/10_revision_history.qmd >}}
+
+```{python}
+#| include: false
+# Save the values printed in the prose, with the file and cell each came from, for editorial checking.
+write_numbers()
+```

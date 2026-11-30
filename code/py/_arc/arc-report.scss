@@ -1,0 +1,203 @@
+/*-- scss:defaults --*/
+// ===========================================================================
+// ARC report theme for the Quarto + python path.
+//
+// The JKN thematic reports were built on R Markdown `flatly` plus the house CSS in
+// skills/arc-bpjs-thematic-report/templates/shared/arc_header.css. R is broken on both ARC
+// hosts (4.6 ABI), so that path cannot be run. This file reproduces the same LOOK on
+// Quarto's bootstrap: the flatly-equivalent shell, the Georgia and Arial overlay, the ARC
+// palette tokens, the callout classes, big-num, the floating table of contents and the
+// Peta Pilar pillar navigator.
+//
+// Include from a QMD:
+//
+//   format:
+//     html:
+//       theme: [default, <ARC shared templates>/arc-report-template/quarto/arc-report.scss]
+//       toc: true
+//       toc-location: left
+//       toc-depth: 3
+//       embed-resources: true
+//
+// House rules encoded here, do not undo them:
+//   - headings Georgia, body Arial, NO Google Fonts and no font CDN of any kind;
+//   - NO half-colour border. A coloured rail on one side of an otherwise neutral panel
+//     (border-left: 4px solid ...) is banned on every ARC surface. Callouts therefore carry
+//     a UNIFORM border and a full coloured chip. See the note in README.md.
+// ===========================================================================
+
+// flatly's accent, kept so buttons, badges and links read as the JKN reports do
+$primary:       #1878A5;
+$secondary:     #1e3a5f;
+$success:       #6E7F35;
+$info:          #2d5a9e;
+$warning:       #8D9197;
+$danger:        #A23B4E;
+$light:         #f8f9fa;
+$dark:          #1e3a5f;
+
+$font-family-sans-serif: Arial, Helvetica, sans-serif;
+$headings-font-family:   Georgia, "Times New Roman", serif;
+$font-size-root:         15px;
+$body-color:             #1f2937;
+$headings-color:         #1e3a5f;
+$link-color:             #1f4e79;
+$border-radius:          6px;
+$table-cell-padding-y:   .3rem;
+$table-cell-padding-x:   .55rem;
+$toc-font-size:          .82rem;
+
+/*-- scss:rules --*/
+// ---- ARC palette tokens -------------------------------------------------------------
+:root {
+  --arc-navy:   #1e3a5f;
+  --arc-blue:   #2d5a9e;
+  --arc-teal:   #1878A5;
+  --arc-green:  #6E7F35;
+  --arc-amber:  #8D9197;
+  --arc-red:    #A23B4E;
+  --arc-purple: #3A3D42;
+  --arc-grey:   #6b7280;
+  --arc-rule:   #dde3ea;
+  --arc-decline:  #A23B4E;
+  --arc-stable:   #b9c2cb;
+  --arc-recovery: #1f4e79;
+}
+
+body { line-height: 1.62; }
+h1, h2, h3, h4, h5, .title, .subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--arc-navy);
+}
+h1 { font-size: 1.85rem; margin-top: 2.4rem; }
+h2 { font-size: 1.32rem; margin-top: 2.0rem; }
+h3 { font-size: 1.08rem; margin-top: 1.5rem; }
+h1.title { font-size: 2.05rem; }
+.subtitle { font-size: 1rem; color: #33414f; font-family: Arial, Helvetica, sans-serif; }
+
+// A full-width rule under each pillar heading. This is a heading underline, not a panel
+// accent, so it is not the banned half-colour border.
+h1:not(.title) { border-bottom: 2px solid var(--arc-navy); padding-bottom: .28rem; }
+
+// ---- tables -------------------------------------------------------------------------
+table { font-size: .82rem; border-collapse: collapse; margin: .6rem 0 .2rem; }
+table th, table td { padding: 3px 9px; border-bottom: 1px solid var(--arc-rule); }
+table thead th {
+  border-top: 1px solid #97a4b1; border-bottom: 1px solid #97a4b1;
+  font-family: Arial, Helvetica, sans-serif; font-weight: 700; color: var(--arc-navy);
+  background: transparent;
+}
+table tbody tr:hover { background: #f4f7fa; }
+// wide tables scroll inside their own container, the page body never scrolls sideways
+.table-wrap { overflow-x: auto; }
+
+// ---- figures ------------------------------------------------------------------------
+figure { margin: 1.5rem 0 1.2rem; }
+figure img, p img { max-width: 100%; height: auto; }
+figcaption, .figure-caption {
+  font-size: .78rem; color: #5a6672; font-family: Arial, Helvetica, sans-serif;
+  padding-top: .35rem;
+}
+
+// ---- callout boxes ------------------------------------------------------------------
+// UNIFORM border plus a full coloured chip. Never a one-sided coloured rail.
+.data-box, .def-box, .ktr-box, .warn-box {
+  border: 1px solid var(--arc-rule);
+  border-radius: 7px;
+  padding: .62rem .9rem .68rem;
+  margin: .55rem 0 1.35rem;
+  font-size: .8rem;
+  line-height: 1.72;
+  background: #fbfcfd;
+}
+.data-box::before, .def-box::before, .ktr-box::before, .warn-box::before {
+  display: inline-block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  margin-bottom: .4rem;
+}
+.data-box  { background: #f6fbf7; } .data-box::before  { content: "Data";        background: var(--arc-green); }
+.def-box   { background: #f8f9fa; } .def-box::before   { content: "Definition";  background: var(--arc-navy); }
+.ktr-box   { background: #F1F3F6; } .ktr-box::before   { content: "Key figures"; background: var(--arc-amber); }
+.warn-box  { background: #F7EDEF; } .warn-box::before  { content: "Caveat";      background: var(--arc-red); }
+.data-box b, .def-box b, .ktr-box b, .warn-box b { color: var(--arc-navy); }
+
+// the table note that sits under a table, quieter than a callout
+.tblnote {
+  font-size: .74rem; color: #5a6672; margin: .15rem 0 1.5rem;
+  font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+}
+// unit-of-analysis badge, printed on every table and figure
+.unit {
+  display: inline-block; font-size: .64rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--arc-navy); background: #eef2f7;
+  border: 1px solid #d7dfe9; border-radius: 999px; padding: .07rem .5rem;
+  margin-right: .35rem; font-family: Arial, Helvetica, sans-serif;
+}
+
+// ---- headline number cards ----------------------------------------------------------
+.big-num-row { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0 1.5rem; }
+.big-num {
+  flex: 1 1 150px; background: #fff; border: 1px solid var(--arc-rule);
+  border-radius: 8px; padding: .7rem .85rem;
+}
+.big-num .v {
+  font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700;
+  color: var(--arc-navy); line-height: 1.08; display: block;
+}
+.big-num .l { font-size: .72rem; color: #5a6672; margin-top: .28rem; display: block; line-height: 1.45; }
+.big-num.decline  .v { color: var(--arc-decline); }
+.big-num.recovery .v { color: var(--arc-recovery); }
+.big-num.grey     .v { color: var(--arc-grey); }
+
+// ---- Peta Pilar, the pillar navigator -----------------------------------------------
+.peta-pilar {
+  border: 1px solid var(--arc-rule); border-radius: 8px;
+  padding: .8rem .95rem .9rem; margin: 1.1rem 0 1.8rem; background: #fbfcfd;
+}
+.peta-pilar .hd {
+  font-family: Georgia, serif; font-weight: 700; color: var(--arc-navy);
+  font-size: .95rem; margin-bottom: .15rem;
+}
+.peta-pilar .sub {
+  font-size: .74rem; color: #5a6672; margin-bottom: .6rem; line-height: 1.55;
+}
+.peta-pilar .pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+.peta-pilar a.pill {
+  display: inline-block; font-size: .73rem; text-decoration: none;
+  color: var(--arc-navy); background: #eef2f7; border: 1px solid #d7dfe9;
+  border-radius: 999px; padding: .16rem .6rem; font-family: Arial, Helvetica, sans-serif;
+}
+.peta-pilar a.pill:hover { background: var(--arc-navy); color: #fff; border-color: var(--arc-navy); }
+.peta-pilar a.pill b { font-weight: 700; }
+.peta-pilar .dropped { font-size: .72rem; color: #5a6672; margin-top: .55rem; line-height: 1.55; }
+
+// ---- floating table of contents ------------------------------------------------------
+#TOC, .sidebar.toc-left, nav[role="doc-toc"] { font-family: Arial, Helvetica, sans-serif; }
+nav[role="doc-toc"] > h2, .sidebar-title {
+  font-family: Georgia, serif; font-size: .85rem; color: var(--arc-navy);
+  text-transform: none; letter-spacing: 0;
+}
+nav[role="doc-toc"] ul > li > a { font-size: .78rem; line-height: 1.42; padding: .1rem 0; }
+nav[role="doc-toc"] ul > li > a.active { color: var(--arc-navy); font-weight: 700; }
+
+// ---- folded code, for the reproducible render ---------------------------------------
+details > summary {
+  font-family: Arial, Helvetica, sans-serif; font-size: .74rem;
+  color: var(--arc-navy); cursor: pointer;
+}
+pre code { font-size: .74rem; }
+div.sourceCode { border: 1px solid var(--arc-rule); border-radius: 6px; }
+
+// ---- print ---------------------------------------------------------------------------
+@media print {
+  nav[role="doc-toc"], .sidebar { display: none; }
+  h1, h2, h3 { break-after: avoid; }
+  figure, table { break-inside: avoid; }
+}

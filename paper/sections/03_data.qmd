@@ -1,0 +1,260 @@
+# Data
+
+## Survey sources and waves {#sec-sources}
+
+The primary source is the unmodified combined individual file of Survei Kesehatan Indonesia (SKI 2023), with `{python} dcn("ski_records")` individual records and `{python} dcn("ski_variables")` variables. Riskesdas 2018 provides the second wave of the same instrument, with `{python} dcn("riskesdas2018_records")` records in the individual file [@riskesdas2018]. The Riskesdas 2013 individual file serves only to identify the instrument administered to older people in 2013. A review of both Riskesdas 2007 and 2010 found none of the four instruments used in the analysis. The finding concerns file content only and says nothing about access.
+
+Only the 2018 and 2023 waves administered the Barthel battery to older people (@tbl-wave-coverage). In 2013, `{python} n("graded_2013_n", 0)` people aged 60 and over answered a graded difficulty battery instead. The graded battery had `{python} n("graded_2018_n", 0)` older respondents in 2018 and `{python} n("graded_2023_n", 0)` in 2023, although both questionnaires include the items for younger adults. The instrument for older Indonesians changed between 2013 and 2018, so the surveys cannot yield one continuous series of function in older people (@fig-wave-coverage).
+
+```{python}
+#| label: tbl-wave-coverage
+#| tbl-cap: "Instruments put to people aged 60 and over in Riskesdas 2013, Riskesdas 2018 and SKI 2023. A cell that reads in the form, not asked here, means that the variables exist in the file for that year and no person aged 60 or over answered them. Source: Riskesdas 2013 and 2018 and SKI 2023 questionnaires and microdata, Ministry of Health Indonesia."
+# M.1.1 Why the wave series stops at two: table. Established from the microdata, not from the questionnaire.
+# Reads outputs/waves/indicator_wave_coverage.csv.
+cov = read("waves/indicator_wave_coverage.csv")
+tbl(cov, unit="indicator", basis="questionnaire content")
+```
+
+
+```{python}
+#| label: fig-wave-coverage
+#| fig-cap: "Survey content for people aged 60 and over by wave. Grey marks content that is structurally absent, which differs from a value of zero and from missing data. Source: Riskesdas 2013 and 2018 and SKI 2023 questionnaires and microdata, Ministry of Health Indonesia."
+# M.1.1 Why the wave series stops at two: figure, drawn by py/make_figs.py fig_wave_coverage().
+# Reads outputs/waves/indicator_wave_coverage.csv; the caption below it names the unit and the weighting.
+show(F.fig_wave_coverage())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_wave_coverage")
+```
+
+
+## Study population and analytic sample {#sec-population}
+
+SKI 2023 is a stratified multistage household survey with national and provincial representation [@skimethods]. The analytic sample covers `{python} n("n_analytic", 0)` household members aged 60 years and over at interview who answered all ten Barthel activities. After weighting, the sample represents `{python} calc("weighted_pop_millions", V("weighted_pop") / 1e6, 1)` million older Indonesians. The analytic sample includes all age-eligible respondents without completeness adjustment because item non-response on the Barthel battery is zero (@tbl-sample-flow).
+
+Every table states the denominator of the estimates. The analysis names the two denominators narrower than the full sample whenever either is used. Only the severely and totally dependent answer the caregiver item, a group of `{python} n("carer_universe_n", 0)` people. The group includes all `{python} t("results_band_overall", "Dependency band", "Total", "N", 0)` people scoring below 20 and all `{python} t("results_band_overall", "Dependency band", "Severe", "N", 0)` scoring 20 to 39. Nobody in the moderate, mild or independent band answers the item, so carer status is structurally absent in all three bands, distinct from zero or missing. Only people already diagnosed with a condition answer the condition's review items.
+
+```{python}
+#| label: tbl-sample-flow
+#| tbl-cap: "Participant flow from every record of the SKI 2023 combined file to the analytic sample and the two narrower universes inside the sample. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# F0.1 Participant flow: table. From every individual record in the combined file to the analytic sample and the two narrower universes inside it.
+# Reads outputs/sample_flow.csv.
+tbl(read("sample_flow.csv"), unit="record", basis="sample")
+```
+
+
+## Instruments put to older people {#sec-instruments}
+
+The SKI 2023 disability chapter includes instruments never administered to people aged 60 and over. The omitted instruments are the graded difficulty battery, the item on the facility visited for a condition, the Washington Group self-care item and the child functioning battery. Older people answer none because all four belong to modules for younger ages (@tbl-instrument-coverage). At ages 60 and over, the survey therefore measures dependency on another person rather than disability grade, and the analysis uses care-seeking items for older people (@fig-coverage-60plus).
+
+```{python}
+#| label: tbl-instrument-coverage
+#| tbl-cap: "Instruments of the disability chapter and the number of people aged 60 and over who answered each. Four instruments are never put to this age group. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# M.3.3 What the disability chapter does not ask older people: table.
+# Reads outputs/results_instrument_coverage.csv.
+ic = read("results_instrument_coverage.csv")
+tbl(ic, unit="instrument", basis="sample")
+```
+
+
+```{python}
+#| label: fig-coverage-60plus
+#| fig-cap: "Share of the sample aged 60 and over that answered each instrument. Structural absence is drawn in the reserved grey and never as zero. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# M.3.3 What the disability chapter does not ask older people: figure, drawn by py/make_figs.py fig_coverage_60plus().
+# Reads outputs/results_instrument_coverage.csv; the caption below it names the unit and the weighting.
+show(F.fig_coverage_60plus())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_coverage_60plus")
+```
+
+
+## Household composition from the full roster {#sec-roster}
+
+The combined file covers only household members interviewed and measured, not everyone listed on the household roster. The combined file includes `{python} n("xw_people_interviewed", 0)` of `{python} n("xw_roster_members", 0)` listed members. In `{python} n("xw_hh_rows_short_of_b3r1_pct", 2)` per cent of households, the number interviewed falls below the size recorded in the household file. Counting co-residents from the combined file would therefore miss roster members who were not interviewed. The full roster and household file are released separately. The person identifier in the combined file is the rank of the roster identifier in sort order. Before counting any household, the analysis checked the crosswalk on household, line number, sex and age for every interviewed person. The analysis accepted counts only when the roster household size matched the recorded size (@tbl-roster-crosswalk).
+
+Recorded household size identifies people living alone independently of the roster. The roster supplies every other household measure. A working-age adult is a co-resident aged 18 to 59, and an older-only household has no member under 60. An earlier ARC analysis of functional limitation and household support defined working age as 15 to 59. Under the same definition, `{python} n("nowa_1559_roster_pct", 2)` per cent of people aged 60 and over have no working-age co-resident, matching the independent calculation in the earlier analysis.
+
+Household estimates depend on who is counted (@tbl-household-base and @fig-household-base). Counting interviewees only, `{python} n("nowa_1859_rows_pct", 2)` per cent of older Indonesians appeared to lack a co-resident aged 18 to 59 vs `{python} n("nowa_1859_roster_pct", 2)` per cent on the full roster, so interviews overstated the share by `{python} n("nowa_1859_correction_pp", 2)` percentage points. The share of the age group living with children only falls from `{python} t("results_household_base", "Measure", "Household type: Older person with children only", "Interviewed rows only (earlier build)")` to `{python} t("results_household_base", "Measure", "Household type: Older person with children only", "Full BLOK 4 roster")` per cent on the full roster, because interview counts omit adults absent at interview. The share living with at least one adult aged 18 to 59 rises from `{python} t("results_household_base", "Measure", "Household type: With working age adults", "Interviewed rows only (earlier build)")` to `{python} t("results_household_base", "Measure", "Household type: With working age adults", "Full BLOK 4 roster")` per cent. SKI 2023 publishes no household-composition table, so no published figure can validate household shares.
+
+```{python}
+#| label: fig-household-base
+#| fig-cap: "Household quantities counted from interviewed members only (grey) and from the full household roster (navy). Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# M.3.4 Household composition is counted from the full roster, not from : figure, drawn by py/make_figs.py fig_household_base().
+# Reads outputs/results_household_base.csv; the caption below it names the unit and the weighting.
+show(F.fig_household_base())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_household_base")
+```
+
+
+## Variables and scoring {#sec-variables}
+
+Barthel scores come from the value labels in the file. Each response label contains a score, as in the feeding labels "Tidak mampu (0)", "Perlu ditolong memotong makanan (+5)" and "Mandiri (+10)". The analysis extracts the points from the labels and stops if any label lacks a score. Before calculating results, the analysis verifies the sum of the item maxima equals `{python} fm(A["barthel_item_maxima_sum"], 0, "anchor.json: barthel_item_maxima_sum")` (@tbl-barthel-scoring). The file also records the producer's total for the same ten items. Scores from the labels match the producer's total for `{python} n("n_analytic", 0)` of `{python} n("n_analytic", 0)` respondents, with zero differences. The scoring therefore reproduces the producer's arithmetic without relying on interpretation of the labels.
+
+Riskesdas 2018 records the same ten activities with different variable names, label wording and response options (@tbl-wave-variables). Two of the ten cue phrases from 2023 match no 2018 label. The labels for bowel control and transfer read "dapat menahan keinginan buang air besar" and "dapat berpindah sendiri dari kursi", respectively. Using the 2023 cues on the 2018 labels would silently drop two of ten activities. The 2018 labels contain no points and responses run from worst to best. The published maximum is `{python} fm(A18["parsed_maximum"], 0, "anchor_2018.json: parsed_maximum")`, so each response contributes the response rank minus one. The analysis derives scores from the 2018 value labels and checks the maximum before using the wave.
+
+```{python}
+#| label: tbl-barthel-scoring
+#| tbl-cap: "Points parsed from the response labels of each Barthel activity. The sum of the item maxima is checked, and the calculation stops if the sum is not 100. Source: value labels of the SKI 2023 individual file."
+# M.3.1: table of how each Barthel response label is turned into points.
+# Reads outputs/anchor.json (key barthel_scoring_parsed_from_labels) and outputs/results_items.csv.
+sc = A["barthel_scoring_parsed_from_labels"]
+rows = []
+items = read("results_items.csv").set_index("Item")
+for it in [f"D{i}" for i in range(34, 44)]:
+    m = sc[it]
+    rows.append({"Item": it, "Activity": items.loc[it, "Activity"],
+                 "Response codes and parsed points":
+                     ", ".join(f"{int(float(k))}={v}" for k, v in sorted(
+                         m.items(), key=lambda kv: float(kv[0]))),
+                 "Item maximum": max(m.values())})
+rows.append({"Item": "", "Activity": "Sum of the ten item maxima",
+             "Response codes and parsed points": "",
+             "Item maximum": A["barthel_item_maxima_sum"]})
+tbl(pd.DataFrame(rows), unit="activity", basis="codebook value labels")
+```
+
+
+```{python}
+#| label: tbl-wave-variables
+#| tbl-cap: "Barthel variables, labels and answer frames in Riskesdas 2018 and SKI 2023. The same ten activities appear under two sets of variable names, two answer frames and two independence thresholds. Source: codebooks and microdata of the two surveys."
+# M.3.2: table comparing the Riskesdas 2018 and SKI 2023 Barthel variables, labels and answer frames (typed text, no file).
+tbl(pd.DataFrame([
+    ["Variables", "B10D24 to B10D33", "D34 to D43"],
+    ["Points printed in the value labels", "No", "Yes"],
+    ["Scale maximum", str(A18["parsed_maximum"]), "100"],
+    ["Called independent at", "the full score, 20 of 20", "80 of 100"],
+    ["Respondents aged 60 and over", f"{int(N['wave2018_n']['value']):,}",
+     f"{int(N['n_analytic']['value']):,}"],
+], columns=["", "Riskesdas 2018", "SKI 2023"]),
+    unit="wave", basis="codebook content")
+```
+
+
+## Sample characteristics {#sec-sample}
+
+The analytic sample is concentrated in the lower education categories and youngest age band (@tbl-sample). One in four older Indonesians has no health coverage, `{python} n("uninsured_pct", 2)` per cent weighted, and `{python} t("results_table1", "Category", "No schooling", "Weighted % (60+)")` per cent have no schooling. On the household roster, `{python} n("lives_alone_pct", 2)` per cent of older people live alone and `{python} n("nowa_1859_roster_pct", 2)` per cent live with no co-resident aged 18 to 59.
+
+Household shares in the SKI 2023 sample exceed those in the national household survey. An earlier ARC analysis of functional limitation and household support applied the same roster definitions to both sources. The analysis found no co-resident aged 15 to 59 for `{python} n("cite_a04_ski_nowa1559", 1)` per cent of people aged 60 and over in SKI 2023 vs `{python} n("cite_a04_susenas_nowa1559", 1)` per cent in Susenas March 2023. Among older people, the analysis found `{python} n("cite_a04_ski_alone", 1)` per cent living alone in the SKI 2023 sample vs `{python} n("cite_a04_susenas_alone", 2)` per cent published by Statistics Indonesia. In every Susenas wave since 2007, the share with no co-resident aged 15 to 59 stayed between `{python} n("cite_a04_susenas_range_lo", 1)` and `{python} n("cite_a04_susenas_range_hi", 1)` per cent. Riskesdas 2018, fielded on the Susenas sample, matches the benchmark. The gap therefore reflects the SKI 2023 sample and not a change in households. All household shares and comparisons between dependency bands and between household types in the report refer to the same sample.
+
+```{python}
+#| label: tbl-sample
+#| tbl-cap: "Characteristics of people aged 60 and over in the analytic sample. The weighted column is the share of the older population and not of the whole survey. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts and weighted percentages."
+# T1.1 Sample characteristics: table. Every person aged 60 and over in the analytic sample.
+# Reads outputs/results_table1.csv.
+t1 = read("results_table1.csv")
+tbl(t1, unit="person", basis="weighted", prec=2)
+```
+
+
+## Checks on the data {#sec-checks}
+
+### Agreement with published figures
+
+The analysis reproduced published figures before reporting results and stops if the figures do not match. The `{python} str(A["n_anchors_in_gate"])` checks cover the national distribution, age, sex, residence and education groups, the caregiver distribution, dependency by each of six diagnoses and all `{python} n("prov_mapping_total", 0)` provinces. All `{python} str(A["n_passed_in_gate"])` checked figures match within the rounding of the published values (@tbl-anchor-families and @fig-anchor). Two other published rows show dependency by economic-status quintile. A search of the labels in both released files, combined and household, confirmed neither contains a wealth quintile, expenditure total or asset index. The two rows therefore cannot be reproduced and are excluded from the set of checks and from the count of matches. The analysis therefore reproduced `{python} str(A["n_passed_in_gate"])` of `{python} str(A["n_anchors_in_gate"])` published figures checked, with `{python} str(A["n_held_out"])` held out.
+
+The wave comparison has a separate check. The 2018 measure from the 2018 microdata using the 2018 response format must reproduce the 2018 report. The analysis reports a wave comparison only if the measure matches (@tbl-anchor-2018).
+
+### Published table labels and the sample total
+
+The published tables label the final column "N Tertimbang", weighted N, but the values do not behave like weighted counts. The Indonesia row of the published dependency table gives the raw respondent count, `{python} n("n_analytic", 0)`. The companion table's age rows show `{python} n("published_N_col_60_69", 0)`, `{python} n("published_N_col_70_79", 0)` and `{python} n("published_N_col_80plus", 0)`, summing to the same total despite differing from the raw counts by age band. The values match weighted age shares rescaled to the sample total. The weighted age composition is `{python} t("results_table1", "Category", "60-69", "Weighted % (60+)")` per cent, `{python} t("results_table1", "Category", "70-79", "Weighted % (60+)")` per cent and `{python} calc("weighted share aged 80 and over", T("results_table1", "Category", "80-89", "Weighted % (60+)") + T("results_table1", "Category", "90+", "Weighted % (60+)"))` per cent, so applying the shares to `{python} n("n_analytic", 0)` respondents gives `{python} n("published_N_col_60_69", 0)` for the youngest band. Reading the column as counts of people by age band would give errors of several thousand in every row.
+
+### Province labels in the published table
+
+Three earlier ARC works use three different province mappings for SKI 2023, so the analysis determined the mapping from the data and checked the mapping with the published table. The file records each province as a numeric code with embedded value labels and as an independent text field. Both fields name the same province in every case once the spelling of "Kepulauan" is allowed for. The published dependency table lists provinces in ascending code order. Matching by row position reproduces all `{python} n("prov_mapping_total", 0)` provinces within `{python} calc("largest absolute difference by row position", MAXABS("results_province_mapping", "Difference, matched by row position"))` percentage points vs only `{python} n("prov_mapping_matched_label", 0)` by printed label (@tbl-province-mapping). The published table omits Papua Barat from the head of the Papua block and repeats Papua Barat Daya at the foot. Every label in the block therefore shifts one row, while the values stay in code order. The two other tables in the chapter list all six Papua provinces once each in code order, so the error is confined to the dependency table's label column. The shift affects six small provinces and leaves all national figures intact, so only province-level validation detects the shift. The combined file maps 91 to Papua Barat, 92 to Papua Barat Daya, 94 to Papua, 95 to Papua Selatan, 96 to Papua Tengah and 97 to Papua Pegunungan. The analysis did not test the numbering in the individual and household files, so a match remains unverified.
+
+### Design variables
+
+Weighted estimates use the file's individual population weight, and every table reports raw and weighted counts. The combined file records the design variables twice, with and without a suffix. The unsuffixed values are empty strings for almost every record because of the merge. Unsuffixed copies give `{python} n("empty_psu_units", 0)` sampling units and an urban and rural split for `{python} n("empty_b1r5_people", 0)` people, vs `{python} dcn("psu_aged_60_plus")` primary sampling units in `{python} dcn("strata_aged_60_plus")` strata covering all `{python} n("n_analytic", 0)` people aged 60 and over from suffixed copies. The analysis uses the suffixed copies.
+
+### Item non-response
+
+Item non-response is effectively zero for the Barthel battery and the demographic and coverage variables (@tbl-item-nonresponse and @fig-nonresponse). The distress screen is complete for `{python} t("sample_flow", "Step", "Answering the twenty item SRQ in full", "Records", 0)` of `{python} n("n_analytic", 0)` respondents. Travel time to the nearest puskesmas is the only other variable with a material gap, from households unfamiliar with the facility or not using the facility. The appendix lists every response option for every Barthel activity, with points parsed from the label and the weighted share choosing each option (@tbl-item-responses).
+
+```{python}
+#| label: tbl-anchor-families
+#| tbl-cap: "Published figures reproduced from the microdata, grouped by the published table of origin. Every gated check passed. Source: Laporan SKI 2023, Tables 8.17 to 8.20, Ministry of Health Indonesia, and the SKI 2023 individual file."
+# M.6: table of the published anchors the engine reproduced, grouped by family (gate passed).
+# Reads outputs/anchor.json.
+ga = [a for a in A["anchors"] if not a["held_out"]]
+byfam = {}
+for a in ga:
+    fam = a["source"].split(",")[1].strip() if "," in a["source"] else a["source"]
+    fam = fam.replace("Tabel ", "Table ").split(" row")[0]
+    d = byfam.setdefault(fam, {"n": 0, "pass": 0, "maxdiff": 0.0})
+    d["n"] += 1; d["pass"] += int(a["pass"])
+    if a["diff"] is not None:
+        d["maxdiff"] = max(d["maxdiff"], abs(a["diff"]))
+tbl(pd.DataFrame([{"Published table": k, "Anchors": v["n"], "Reproduced": v["pass"],
+                   "Largest absolute difference": round(v["maxdiff"], 3)}
+                  for k, v in byfam.items()]),
+    unit="published cell", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-anchor
+#| fig-cap: "Each published percentage and the percentage reproduced from the microdata, one point per published cell. The two grey markers on the floor are the anchors held outside the gate, which no released variable can reproduce. Source: Laporan SKI 2023, Tables 8.17 to 8.20, Ministry of Health Indonesia, and the SKI 2023 individual file."
+# M.6 Validation with published figures: figure, drawn by py/make_figs.py fig_anchor().
+# Reads outputs/anchor.json; the caption below it names the unit and the weighting.
+show(F.fig_anchor())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_anchor")
+```
+
+
+```{python}
+#| label: tbl-province-mapping
+#| tbl-cap: "Provinces for which matching by the printed row label fails to reproduce the published table. Every province matches by row position. Kep. Bangka Belitung fails only because the file and the published table spell the name differently, and the six Papua rows fail because the printed label column is shifted. Source: Laporan SKI 2023, Tables 8.17 to 8.20, Ministry of Health Indonesia, and the SKI 2023 individual file."
+# F0.3 The province mapping, settled here rather than inherited: table. The seven provinces where matching by the printed label fails.
+# Reads outputs/results_province_mapping.csv.
+pm = read("results_province_mapping.csv")
+bad = pm[pm["Difference, matched by printed label"].isna() |
+         (pm["Difference, matched by printed label"].abs() > 0.15)]
+tbl(bad, unit="province", basis="weighted")
+```
+
+
+```{python}
+#| label: tbl-item-nonresponse
+#| tbl-cap: "Item non-response for the variables used in the analysis. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# J.1 Data quality and item non-response: table. Item non response among the 97,339 analysed, for the variables used in this report.
+# Reads outputs/results_item_nonresponse.csv.
+tbl(read("results_item_nonresponse.csv"), unit="variable", basis="sample")
+```
+
+
+```{python}
+#| label: fig-nonresponse
+#| fig-cap: "Item non-response by variable. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# J.1 Data quality and item non-response: figure, drawn by py/make_figs.py fig_nonresponse().
+# Reads outputs/results_item_nonresponse.csv; the caption below it names the unit and the weighting.
+show(F.fig_nonresponse())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_nonresponse")
+```
+

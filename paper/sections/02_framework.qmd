@@ -1,0 +1,21 @@
+# Conceptual framework and hypotheses
+
+Functional dependency and disability are related but distinct. Dependency means needing another person's help with an activity of daily living. The Barthel Index records dependency directly from ten activities [@mahoney1965]. In the Washington Group approach, disability means difficulty in basic domains such as seeing, hearing and walking. The approach counts people who need accessible services and assistive devices even if every daily activity remains possible without help [@madans2011]. A long-term-care benefit pays for another person's time, so the Barthel Index describes the target population more directly, while the Washington Group items describe a population needing adaptation and devices.
+
+Disease, disability and comorbidity overlap but are distinct. Chronic diseases contribute to loss of function, and loss of function in turn changes a person's contact with health services [@fried2004]. A diagnosis recorded in a survey therefore reflects both disease and contact with a doctor. Stroke is a major cause of disability worldwide, so a stroke diagnosis should carry far more dependency per case than a common but seldom disabling diagnosis such as hypertension [@katan2018].
+
+Care seeking depends on need and the ability to act on need. People who rely on others to leave home cannot attend a clinic without a companion, so rising need as dependency deepens can coexist with falling attendance. Household facility use and travel time to the nearest facility distinguish the household's ability to reach services from the older person's ability to make the journey.
+
+Daily care for dependent older people in Indonesia comes mainly from relatives because spouses and adult children provide most informal care [@yiengprugsawan2022; @jain2023]. Older people without a close relative at home may therefore have no carer, and older people with the fewest social and economic resources would be most exposed to the gap. Education reflects cumulative lifetime advantage and is fixed long before age 60. For people who have stopped working, education is therefore a better marker of social position than current work status.
+
+Two surveys measured the same ten activities with different scoring, so comparing the waves depends on applying one band rule to both. A comparison of repeated cross-sections can separate ageing from period only under strong assumptions. Two waves five years apart support at most one diagonal through the age bands.
+
+The hypotheses guide interpretation of the analysis and are not presented as preregistered tests. Each hypothesis corresponds to the research question with the same number.
+
+1. Dependency rises steeply with age.
+2. The Barthel Index and the Washington Group items identify overlapping but different groups of older people.
+3. Stroke carries more dependency per case than the commonest chronic condition, hypertension.
+4. Care seeking falls as dependency deepens, even among people whose diagnosis calls for review.
+5. Family members provide most care for the severely dependent, and a small group has no carer and is more disadvantaged than the group with a carer.
+6. Dependency is higher among less educated older people, and most variation in dependency lies between individuals and not between places.
+7. The apparent rise in independence between 2018 and 2023 largely reflects a change in the scoring threshold.

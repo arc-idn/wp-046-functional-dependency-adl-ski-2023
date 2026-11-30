@@ -1,0 +1,626 @@
+{
+"paper": 46,
+"figures": 39,
+"figure_edits": {
+"9": [
+[
+"\">\n    <image xlink:href=\"data:image/png;base64,",
+"\" id=\"imagea8569b8f54\" transform=\"scale(1 -1) tr",
+"iVBORw0KGgoAAAANSUhEUgAAAhAAAACyCAYAAAATS/ZFAAAETklEQVR4nO3Ysa6lUxyH4b337JmJRCGRkEhUQiWZhnF0U2kkLsAVKKgVFBoRyRSiUbkEpUQv0WslFDrBDCPODM7Z2yXwJos/O89zBb8vWV/yrrV9+NGnjpsTc9yc3CdtNsfD9AL+wna3n56w3PFwMT0B+I/aTQ8AAP5/BAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACDbvvvRJ8fpEav9cOfn6QnLffzh7ekJS13+cT49YblHHn9mesJyP3331fQE/o7tid0Fj4fpBcvtrlyfnrDciZ06AODfICAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAADZ/tfzB9Mbljs/vz89Yblnb96anrDUl198Nj1huRtnZ9MTlvv802+nJyy32+2nJyy3vXJ1esJSFw/uTU9Y7rlbL09PWM4LBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAINvfvPH09Iblvr9zb3rCcq+89OL0hKXefPvu9ITl3nrj1ekJy732zdfTE5Z7/uyF6QnLPfnEY9MTlvrg/femJyx3+53Xpycs5wUCAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAINv+ePeX4/SI1Q7Hk/ukzbWr++kJSx0Oh+kJy2232+kJy11cXk5PWG63Pb170253Wmfv/m+/T09Y7qHr16YnLHd6fxIA8I8TEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABA9if0gEWYVObU2gAAAABJRU5ErkJggg==",
+4096
+],
+[
+"85\" transform=\"rotate(-0 196.262074 126.29185)\">",
+"</text>\n   </g>\n   <g id=\"text_50\">\n    <text st",
+"≥98",
+128
+],
+[
+"85\" transform=\"rotate(-0 265.346026 126.29185)\">",
+"</text>\n   </g>\n   <g id=\"text_52\">\n    <text st",
+"≥98",
+128
+],
+[
+"85\" transform=\"rotate(-0 299.888003 126.29185)\">",
+"</text>\n   </g>\n   <g id=\"text_53\">\n    <text st",
+"≥98",
+128
+],
+[
+"85\" transform=\"rotate(-0 368.971955 126.29185)\">",
+"</text>\n   </g>\n   <g id=\"text_55\">\n    <text st",
+"≥98",
+128
+],
+[
+"8\" transform=\"rotate(-0 161.720097 149.595848)\">",
+"</text>\n   </g>\n   <g id=\"text_59\">\n    <text st",
+"≥98",
+128
+],
+[
+"8\" transform=\"rotate(-0 299.888003 149.595848)\">",
+"</text>\n   </g>\n   <g id=\"text_63\">\n    <text st",
+"≥98",
+128
+],
+[
+"8\" transform=\"rotate(-0 334.429979 149.595848)\">",
+"</text>\n   </g>\n   <g id=\"text_64\">\n    <text st",
+"≥98",
+128
+],
+[
+"8\" transform=\"rotate(-0 368.971955 149.595848)\">",
+"</text>\n   </g>\n   <g id=\"text_65\">\n    <text st",
+"≥98",
+128
+],
+[
+"8\" transform=\"rotate(-0 403.513932 149.595848)\">",
+"98</text>\n   </g>\n   <g id=\"text_66\">\n    <text ",
+"≥",
+128
+]
+],
+"18": [
+[
+"\">\n    <image xlink:href=\"data:image/png;base64,",
+"\" id=\"image190a2951a1\" transform=\"scale(1 -1) tr",
+"iVBORw0KGgoAAAANSUhEUgAAAhAAAAC+CAYAAABkiTY+AAAERklEQVR4nO3YP4pXVxyH4TszPx3HPxgQlKS31iJEmCISsEiTdKkSEGzSWAhZiLtwF/aWYpkirTAYJBFidNRJ4Qre6nsCz7OCT3G49z1n79Xrv882tj9PXk5PWMKb0930hCVcv/bF9IQlfHP3p+kJS3j3z1/TE5bw7OmT6QlLuP/b4+kJS9ifHgAA/P8ICAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAA2e70w6fpDSzk5cnr6QlLuHLp4vSEJbx59cf0hCXsHxxOT2Ahv794Pj1hCV4gAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyHbTA1Zx7fpX0xOW8OXpyfSERZxND1jC4eUb0xOWcHzv++kJS/Cd/Ozrb7+bnrAELxAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBkAgIAyAQEAJAJCAAgExAAQCYgAIBMQAAAmYAAADIBAQBku7f/vp/esISjq5emJyzhYF9Tbtu2ffx0Nj1hCR9P305PWMKvv/wwPWEJe3vTC9ZwfOf29IQl+FsAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQCQgAIBMQAEAmIACATEAAAJmAAAAyAQEAZAICAMgEBACQ7Y4unJ/ewEKuXL44PWEJR4fnpics4cHDR9MTlnDn1s3pCUs42Hfn3LZt+/nHu9MTluA0AACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkAkIACATEABAJiAAgExAAACZgAAAMgEBAGQCAgDIBAQAkP0H0McvZz3ZVukAAAAASUVORK5CYII=",
+4096
+],
+[
+"1\" transform=\"rotate(-0 140.131362 113.373091)\">",
+"</text>\n   </g>\n   <g id=\"text_40\">\n    <text st",
+"n&lt;10",
+128
+],
+[
+"1\" transform=\"rotate(-0 356.018714 113.373091)\">",
+"</text>\n   </g>\n   <g id=\"text_45\">\n    <text st",
+"n&lt;10",
+128
+],
+[
+"8\" transform=\"rotate(-0 140.131362 138.260458)\">",
+"</text>\n   </g>\n   <g id=\"text_48\">\n    <text st",
+"n&lt;10",
+128
+],
+[
+"8\" transform=\"rotate(-0 356.018714 138.260458)\">",
+"</text>\n   </g>\n   <g id=\"text_53\">\n    <text st",
+"n&lt;10",
+128
+]
+],
+"22": [
+[
+"ine2d_14\">\n    <path d=\"M 60.047098 119.420046 \n",
+"\" clip-path=\"url(#p40d59156c3)\" style=\"fill: non",
+"",
+256
+],
+[
+"\" style=\"fill: #a23b4e; stroke: #a23b4e\"/>\n     ",
+"</g>\n   </g>\n   <g id=\"patch_3\">\n    <path d=\"M ",
+"",
+1024
+]
+],
+"25": [
+[
+"6 182.132344)\">No one</text>\n     </g>\n    </g>\n",
+"    <g id=\"ytick_3\">\n     <g id=\"line2d_6\">\n    ",
+"",
+1024
+],
+[
+"sform=\"rotate(-0 99.715156 114.057293)\">Trained ",
+"</text>\n     </g>\n    </g>\n    <g id=\"ytick_4\">\n",
+"carer/nurse",
+128
+],
+[
+"(#p5e14272277)\" style=\"fill: #a23b4e\"/>\n   </g>\n",
+"   <g id=\"patch_5\">\n    <path d=\"M 106.715156 12",
+"",
+512
+],
+[
+"patch_5\">\n    <path d=\"M 106.715156 120.2644 \nL ",
+" 99.841885 \nL 106.715156 99.841885 \nz\n\" clip-pat",
+"108.610581 120.2644 \nL 108.610581",
+128
+],
+[
+"16084)\">4.7%</text>\n   </g>\n   <g id=\"text_11\">\n",
+"</g>\n   <g id=\"text_12\">\n    <text style=\"font-s",
+"       ",
+512
+],
+[
+"3\" transform=\"rotate(-0 109.731146 112.641033)\">",
+"%</text>\n   </g>\n   <g id=\"text_13\">\n    <text s",
+"1.6",
+128
+],
+[
+", two or more</text>\n     </g>\n    </g>\n   </g>\n",
+"   <g id=\"patch_12\">\n    <path d=\"M 392.05152 14",
+"",
+512
+],
+[
+"#14213d\"/>\n   </g>\n   <g id=\"LineCollection_1\">\n",
+"    <path d=\"M 405.817445 132.105624 \nL 430.0906",
+"",
+512
+],
+[
+"  </defs>\n    <g clip-path=\"url(#pdb60bcf740)\">\n",
+"     <use xlink:href=\"#m52d6c5b01a\" x=\"405.81744",
+"",
+256
+],
+[
+"ne2d_17\">\n    <g clip-path=\"url(#pdb60bcf740)\">\n",
+"     <use xlink:href=\"#m52d6c5b01a\" x=\"430.09069",
+"",
+256
+],
+[
+"-linecap: square\"/>\n   </g>\n   <g id=\"text_24\">\n",
+"    <text style=\"font-size: 11.5px; font-family:",
+"    <text style=\"font-size: 9px; font-family: 'Arial'; text-anchor: start\" x=\"395.05152\" y=\"179.489259\" transform=\"rotate(-0 395.05152 179.489259)\">n&lt;10</text>\n",
+128
+]
+],
+"26": [
+[
+"5.920312 116.23839 \nL 332.805393 116.23839 \nL 332.805393 106.751156 \nL 135.920312 106.751156 \nz\n\" clip-path=\"url(#p803af9a5e8)\" style=\"fill: #1878a5\"/>\n   </g>\n",
+"   <g id=\"patch_10\">\n    <path d=\"M 135.920312 206.616771 \nL 182.797712 206.616771 \nL 182.797712 197.129538 \nL 135.920312 197.129538 \nz\n\" clip-path=\"url(#p803af",
+"",
+1024
+]
+],
+"32": [
+[
+".w3.org/1999/xlink\" width=\"570.16625pt\" height=\"",
+"\" xmlns=\"http://www.w3.org/2000/svg\" version=\"1.",
+"300pt\" viewBox=\"0 0 570.16625 300",
+128
+],
+[
+"y, Barthel score below 80</text>\n   </g>\n  </g>\n",
+"  <g id=\"axes_3\">\n   <g id=\"patch_2\">\n    <path ",
+"",
+524288
+],
+[
+"miter; stroke-linecap: square\"/>\n   </g>\n  </g>\n",
+"  <g id=\"text_18\">\n   <text style=\"font-size: 13",
+"",
+16384
+]
+]
+},
+"text_edits": [
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-sample-",
+" The coverage groups BPJS PBI and Jamkesda (fewer than 10 respondents) and BPJS contributory and private are counted with other combinations (667 = 97,339 less the other coverage groups).\n",
+128
+],
+[
+">Jamkesda</td>\n<td>933</td>\n<td>0.77</td>\n</tr>\n",
+"<tr class=\"odd\">\n<td>Health coverage</td>\n<td>Pr",
+"",
+256
+],
+[
+"ivate insurance</td>\n<td>644</td>\n<td>0.81</td>\n",
+"</tr>\n<tr class=\"odd\">\n<td>Health coverage</td>\n",
+"",
+256
+],
+[
+">\n<td>Health coverage</td>\n<td>Other combination",
+"</td>\n</tr>\n<tr class=\"even\">\n<td>Household type",
+" (including BPJS PBI and Jamkesda, and BPJS contributory and private)</td>\n<td>667</td>\n<td>0.71",
+128
+],
+[
+"ows the point at which each activity gives way. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Cells whose complement rests on fewer than 10 respondents read 98 or more and are drawn in the colour of 100. ",
+128
+],
+[
+"ows the point at which each activity gives way. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Cells whose complement rests on fewer than 10 respondents read 98 or more and are drawn in the colour of 100. ",
+128
+],
+[
+"lass=\"cell\" data-execution_count=\"43\">\n<div id=\"tbl-by-work\" class=\"cell quarto-float quarto-figure quarto-figure-center anchored\" data-execution_count=\"43\">\n<figure class=\"quarto-float quarto-float-tbl figure\">\n<figcaption class=\"quarto-float-caption-top quarto-float-caption quarto-float-tbl\" id=\"tbl-by-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\nTable 16. Dependency by work status as recorded on the household roster. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-by-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display\" data-execution_count=\"43\">\n<div class=\"table-wrap\">\n<table class=\"dataframe do-not-create-environment cell caption-top table table-sm table-striped small\" data-quarto-postprocess=\"true\">\n<thead>\n<tr class=\"header\">\n<th data-quarto-table-cell-role=\"th\">Work status</th>\n<th data-quarto-table-cell-role=\"th\">N</th>\n<th data-quarto-table-cell-role=\"th\">N dependent</th>\n<th data-quarto-table-cell-role=\"th\">Weighted N dependent</th>\n<th data-quarto-table-cell-r",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"/td>\n<td>1.3</td>\n<td>2.0</td>\n<td>7.1</td>\n<td>",
+"</td>\n</tr>\n<tr class=\"even\">\n<td>Government or ",
+"n&lt;10</td>\n<td>n&lt;10</td>\n<td>n&lt;10",
+128
+],
+[
+"tle=\"Figure 18. Diagnosis mix by dependency band",
+". Source: Survei Kesehatan Indonesia 2023 (SKI 2",
+". Cells resting on fewer than 10 people read n&lt;10 and are shown in grey",
+128
+],
+[
+"ca\">\nFigure 18. Diagnosis mix by dependency band",
+". Source: Survei Kesehatan Indonesia 2023 (SKI 2",
+". Cells resting on fewer than 10 people read n&lt;10 and are shown in grey",
+128
+],
+[
+"eview attendance, from 52.33 to 49.76 per cent. ",
+". Treatment people can continue at home holds up",
+"Among the 452 people with diagnosed kidney disease, 15.32 per cent of the independent had received haemodialysis; the dependent bands hold too few people with kidney disease to estimate the share",
+512
+],
+[
+" group with a stated clinical reason to attend. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Haemodialysis is shown for the independent band only, because each dependent band holds fewer than 10 events. ",
+128
+],
+[
+" group with a stated clinical reason to attend. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Haemodialysis is shown for the independent band only, because each dependent band holds fewer than 10 events. ",
+128
+],
+[
+".82 per cent, domestic workers to 12.94 per cent",
+" per cent. Trained and clinical care together ac",
+" and someone trained to care for older people or a nurse to 1.59",
+256
+],
+[
+" and are wide because the denominator is small. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Trained elder carers and nurses are shown together. The share of older people living with children only (28 respondents) rests on fewer than 10 people with no carer and is not shown (n&lt;10); that group is listed last, out of rank order. ",
+128
+],
+[
+" and are wide because the denominator is small. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"Trained elder carers and nurses are shown together. The share of older people living with children only (28 respondents) rests on fewer than 10 people with no carer and is not shown (n&lt;10); that group is listed last, out of rank order. ",
+128
+],
+[
+"class=\"quarto-xref\">Table 52</a>). The share is ",
+". The group gives the clearest definition of unm",
+"higher in the total band than in the severe band, where fewer than 10 respondents report no carer",
+256
+],
+[
+" no carer also have almost no recorded diagnoses",
+" vs 31.7 per cent among people with a carer. Peo",
+": fewer than 10 of the 87 have two or more of the seven recorded conditions,",
+256
+],
+[
+"ple with a carer. People with no carer are less ",
+". A younger, more dependent group is unlikely to",
+"often aged 80 or over: fewer than 10 of the 87 are, vs 25.8 per cent among people with a carer",
+256
+],
+[
+"tally dependent with no carer and with a carer. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"The no-carer bars of age 80 and over and of two or more conditions rest on fewer than 10 respondents and are not shown. ",
+128
+],
+[
+"totally dependent with no carer and with a carer",
+". Source: Survei Kesehatan Indonesia 2023 (SKI 2",
+". The no-carer bars of age 80 and over and of two or more conditions rest on fewer than 10 respondents and are not shown",
+128
+],
+[
+"gh dependency extends beyond eastern Indonesia. ",
+". The two highest provinces have small samples, ",
+"The severe and total shares of eight small provinces, six of them in Papua, rest on fewer than 10 respondents each and are not shown",
+256
+],
+[
+" boundaries by province name and never by code. ",
+"Source: Survei Kesehatan Indonesia 2023 (SKI 202",
+"The map of severe or total dependency is not shown, because eight provinces rest on fewer than 10 respondents. ",
+128
+],
+[
+"he boundaries by province name and never by code",
+". Source: Survei Kesehatan Indonesia 2023 (SKI 2",
+". The map of severe or total dependency is not shown, because eight provinces rest on fewer than 10 respondents",
+128
+],
+[
+"vity within each dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-item-by-band-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display\" data-executio",
+" Shares of 98 per cent or more whose complement rests on fewer than 10 respondents are shown as &#8805;98.",
+128
+],
+[
+">\n<td>52.6</td>\n<td>57.6</td>\n<td>94.1</td>\n<td>",
+"</td>\n<td>95.7</td>\n</tr>\n<tr class=\"odd\">\n<td>T",
+"&#8805;98</td>\n<td>81.0</td>\n<td>&#8805;98</td>\n<td>&#8805;98</td>\n<td>98.2</td>\n<td>&#8805;98",
+256
+],
+[
+"d>\n<td>994</td>\n<td>97.7</td>\n<td>98.7</td>\n<td>",
+"</td>\n<td>100.0</td>\n<td>97.5</td>\n<td>100.0</td",
+"&#8805;98",
+128
+],
+[
+"<td>100.0</td>\n<td>97.5</td>\n<td>100.0</td>\n<td>",
+"</td>\n</tr>\n</tbody>\n</table>\n</div><div class=\"",
+"&#8805;98</td>\n<td>&#8805;98</td>\n<td>&#8805;98</td>\n<td>&#8805;98",
+128
+],
+[
+"ix changes as dependency deepens. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-ncd-by-band-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display\" data-execution",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+">\n<td>Severe</td>\n<td>690</td>\n<td>2.9</td>\n<td>",
+"</td>\n<td>15.1</td>\n<td>7.2</td>\n<td>38.8</td>\n<",
+"n&lt;10",
+128
+],
+[
+"d>\n<td>7.2</td>\n<td>38.8</td>\n<td>37.1</td>\n<td>",
+"</td>\n<td>33.2</td>\n</tr>\n<tr class=\"odd\">\n<td>T",
+"n&lt;10",
+128
+],
+[
+"\">\n<td>Total</td>\n<td>994</td>\n<td>1.6</td>\n<td>",
+"</td>\n<td>11.0</td>\n<td>4.4</td>\n<td>31.8</td>\n<",
+"n&lt;10",
+128
+],
+[
+"d>\n<td>4.4</td>\n<td>31.8</td>\n<td>34.3</td>\n<td>",
+"</td>\n<td>28.3</td>\n</tr>\n</tbody>\n</table>\n</di",
+"n&lt;10",
+128
+],
+[
+"column, and not the whole sample. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-disease-control-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display\" data-execu",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"d>\n<td>452</td>\n<td>17.5</td>\n<td>15.3</td>\n<td>",
+"</td>\n</tr>\n</tbody>\n</table>\n</div><div class=\"",
+"n&lt;10</td>\n<td>n&lt;10</td>\n<td>n&lt;10</td>\n<td>n&lt;10",
+128
+],
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-caregiv",
+" Trained elder carers and nurses are shown together.\n",
+128
+],
+[
+">\n</tr>\n<tr class=\"odd\">\n<td>Trained elder carer",
+"</tr>\n<tr class=\"odd\">\n<td>No one</td>\n<td>87</t",
+" or nurse</td>\n<td>27</td>\n<td>8,770.0</td>\n<td>1.6</td>\n",
+512
+],
+[
+"r class=\"even\">\n<td>Total</td>\n<td>994</td>\n<td>",
+"</td>\n</tr>\n</tbody>\n</table>\n</div><div class=\"",
+"withheld</td>\n<td>withheld</td>\n<td>324,564.8</td>\n<td>withheld</td>\n<td>withheld</td>\n<td>withheld</td>\n<td>withheld",
+256
+],
+[
+"ia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-nocare",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+">\n<td>47.6</td>\n<td>34.3</td>\n<td>56.7</td>\n<td>",
+"</td>\n<td>10.6</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10</td>\n<td>n&lt;10",
+128
+],
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-by-insu",
+" The coverage groups BPJS PBI and Jamkesda and BPJS contributory and private are counted with other combinations; the merged row is computed from the totals of Table 13, so its intervals and severe share are not shown.\n",
+128
+],
+[
+">\n<tbody>\n<tr class=\"odd\">\n<td>Other combination",
+"</td>\n</tr>\n<tr class=\"even\">\n<td>Jamkesda</td>\n",
+" (including BPJS PBI and Jamkesda, and BPJS contributory and private)</td>\n<td>667</td>\n<td>43</td>\n<td>14,898.0</td>\n<td>222,052.0</td>\n<td>6.7</td>\n<td>not shown</td>\n<td>not shown</td>\n<td>not shown</td>\n<td>not shown</td>\n<td>not shown</td>\n<td>not shown",
+512
+],
+[
+"/td>\n<td>1.5</td>\n<td>1.8</td>\n<td>7.8</td>\n<td>",
+"</td>\n</tr>\n<tr class=\"even\">\n<td>Private insura",
+"n&lt;10</td>\n<td>n&lt;10</td>\n<td>n&lt;10",
+128
+],
+[
+"/td>\n<td>1.2</td>\n<td>2.4</td>\n<td>7.0</td>\n<td>",
+"</td>\n</tr>\n<tr class=\"odd\">\n<td>No coverage</td",
+"n&lt;10</td>\n<td>n&lt;10</td>\n<td>n&lt;10",
+128
+],
+[
+"d>\n<td>1.9</td>\n<td>1.5</td>\n<td>2.1</td>\n</tr>\n",
+"</tbody>\n</table>\n</div><div class=\"tblnote\"><sp",
+"",
+1024
+],
+[
+"ia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-insura",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"/td>\n<td>644</td>\n<td>0.8</td>\n<td>4.7</td>\n<td>",
+"</td>\n<td>13.1</td>\n</tr>\n<tr class=\"odd\">\n<td>J",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>269</td>\n<td>0.3</td>\n<td>4.8</td>\n<td>",
+"</td>\n<td>10.7</td>\n</tr>\n</tbody>\n</table>\n</di",
+"n&lt;10",
+128
+],
+[
+"ates with design-based 95% confidence intervals.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-provin",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"td>\n<td>4.4</td>\n<td>6.0</td>\n<td>23.3</td>\n<td>",
+"</td>\n<td>85.4</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"td>\n<td>4.5</td>\n<td>4.2</td>\n<td>21.8</td>\n<td>",
+"</td>\n<td>87.0</td>\n</tr>\n<tr class=\"odd\">\n<td>A",
+"n&lt;10",
+128
+],
+[
+"td>\n<td>1.4</td>\n<td>4.6</td>\n<td>10.0</td>\n<td>",
+"</td>\n<td>92.7</td>\n</tr>\n<tr class=\"odd\">\n<td>R",
+"n&lt;10",
+128
+],
+[
+"td>\n<td>3.0</td>\n<td>1.1</td>\n<td>12.8</td>\n<td>",
+"</td>\n<td>93.0</td>\n</tr>\n<tr class=\"odd\">\n<td>P",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>1.6</td>\n<td>3.8</td>\n<td>9.9</td>\n<td>",
+"</td>\n<td>93.2</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>0.8</td>\n<td>2.4</td>\n<td>5.5</td>\n<td>",
+"</td>\n<td>96.1</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>0.9</td>\n<td>1.9</td>\n<td>5.3</td>\n<td>",
+"</td>\n<td>96.4</td>\n</tr>\n<tr class=\"odd\">\n<td>P",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>1.0</td>\n<td>1.3</td>\n<td>5.2</td>\n<td>",
+"</td>\n<td>96.8</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"ates with design-based 95% confidence intervals.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-provin",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"d>\n<td>14.6</td>\n<td>6.0</td>\n<td>23.3</td>\n<td>",
+"</td>\n<td>85.4</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"d>\n<td>13.0</td>\n<td>4.2</td>\n<td>21.8</td>\n<td>",
+"</td>\n<td>87.0</td>\n</tr>\n<tr class=\"odd\">\n<td>H",
+"n&lt;10",
+128
+],
+[
+"td>\n<td>7.3</td>\n<td>4.6</td>\n<td>10.0</td>\n<td>",
+"</td>\n<td>92.7</td>\n</tr>\n<tr class=\"odd\">\n<td>H",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>3.9</td>\n<td>2.4</td>\n<td>5.5</td>\n<td>",
+"</td>\n<td>96.1</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>3.6</td>\n<td>1.9</td>\n<td>5.3</td>\n<td>",
+"</td>\n<td>96.4</td>\n</tr>\n<tr class=\"odd\">\n<td>L",
+"n&lt;10",
+128
+],
+[
+"/td>\n<td>3.2</td>\n<td>1.3</td>\n<td>5.2</td>\n<td>",
+"</td>\n<td>96.8</td>\n</tr>\n<tr class=\"even\">\n<td>",
+"n&lt;10",
+128
+],
+[
+" shown with an unusable interval. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-district-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display\" data-execution_co",
+" Districts whose share rests on fewer than 10 dependent respondents are not shown.",
+128
+],
+[
+"\n<td>11_3</td>\n<td>193</td>\n<td>13.4</td>\n</tr>\n",
+"<tr class=\"even\">\n<td>Riau</td>\n<td>14_71</td>\n<",
+"",
+256
+],
+[
+"ven\">\n<td>Riau</td>\n<td>14_71</td>\n<td>187</td>\n",
+"<td>12.6</td>\n</tr>\n<tr class=\"even\">\n<td>Sumate",
+"",
+256
+],
+[
+"</td>\n<td>12_78</td>\n<td>130</td>\n<td>12.4</td>\n",
+"</tr>\n<tr class=\"odd\">\n<td>Sulawesi Tengah</td>\n",
+"",
+512
+],
+[
+"rural and uninsured, and two or more conditions ",
+"; province fields agree for 37 of 38 provinces w",
+"far less often than people with a carer (31.7 per cent)",
+128
+]
+]
+}

@@ -1,0 +1,19 @@
+# Disclosure check (rule of 10) on every push and pull request: the tracked text, the tables in outputs/ and any
+# rendered HTML committed under paper/ must not show a count of people, claims, episodes or deaths under 10.
+# The same gate runs after every local render (post-render step in paper/_quarto.yml).
+name: Disclosure check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  disclosure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r paper/disclosure/requirements.txt
+      - run: python paper/disclosure/gate.py --tree .

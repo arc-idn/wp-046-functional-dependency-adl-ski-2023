@@ -1,0 +1,373 @@
+# Appendix {.unnumbered}
+
+## A.1 Tables for the section on data and methods {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-roster-crosswalk
+#| tbl-cap: "Agreement between the combined individual file and the household roster. Counts are unweighted, and agreement is the share of interviewed people whose matched roster row carries the same value. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# M.3.4 Household composition is counted from the full roster, not from : table. Counts are unweighted.
+# Reads outputs/results_roster_crosswalk.csv.
+tbl(read("results_roster_crosswalk.csv"), unit="person or household", basis="sample")
+```
+
+```{python}
+#| label: tbl-household-base
+#| tbl-cap: "Household quantities counted two ways, from the interviewed members of each household and from the full household roster. The dependent row is a share of people scoring below 80, and the other rows are shares of everyone aged 60 and over. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# M.3.4 Household composition is counted from the full roster, not from : table. Every household quantity counted two ways: from the interviewed members of each household, the base this report used before the full roster .
+# Reads outputs/results_household_base.csv.
+tbl(read("results_household_base.csv"), unit="person", basis="weighted",
+    rename={"Full BLOK 4 roster": "Full household roster",
+            "Interviewed rows only (earlier build)": "Interviewed members only"})
+```
+
+```{python}
+#| label: tbl-anchor-2018
+#| tbl-cap: "Published Riskesdas 2018 dependency distribution and the distribution reproduced from the 2018 microdata under the 2018 answer frame. Source: Laporan Nasional Riskesdas 2018, Table 9.3.1, and the Riskesdas 2018 individual file."
+# M.6.1: table of the Riskesdas 2018 anchors, published against reproduced.
+# Reads outputs/waves/anchor_2018.json.
+a18 = pd.DataFrame(A18["anchors"])[["aggregate", "published", "reproduced", "diff", "pass"]]
+a18.columns = ["Published aggregate", "Published", "Reproduced", "Difference", "Reproduced within tolerance"]
+tbl(a18, unit="published cell", basis="weighted")
+```
+
+```{python}
+#| label: tbl-item-responses
+#| tbl-cap: "Every response option of every Barthel activity, the points parsed from the label and the weighted share who chose the option. The table holds the responses from which every dependency figure is built. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# J.1 Data quality and item non-response: table. Every response option of every Barthel activity, with the points parsed from its label and the weighted share choosing it.
+# Reads outputs/results_item_responses.csv.
+tbl(read("results_item_responses.csv"), unit="activity response", basis="weighted",
+    prec=3)
+```
+
+## A.2 Tables for the section on how common dependency is and which activities fail first {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-score-distribution
+#| tbl-cap: "Distribution of the Barthel score in five-point bands. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.1.1 The mean is the wrong summary: table. The full distribution in five point bands.
+# Reads outputs/results_score_distribution.csv.
+tbl(read("results_score_distribution.csv"), unit="person", basis="weighted", prec=3)
+```
+
+```{python}
+#| label: tbl-items
+#| tbl-cap: "Share of older people needing help with each of the ten activities. Any dependency is any response below the item maximum, and fully unable is a response that scores zero. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.2 Which activities fail, and in what order: table. Each of the ten activities.
+# Reads outputs/results_items.csv.
+tbl(read("results_items.csv"), unit="activity response", basis="weighted")
+```
+
+```{python}
+#| label: tbl-item-by-band
+#| tbl-cap: "Share needing help with each activity within each dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.2.2 The order in which activities are lost: table. Share needing help with each activity, within each dependency band.
+# Reads outputs/results_item_by_band.csv.
+tbl(read("results_item_by_band.csv"), unit="activity response", basis="weighted")
+```
+
+```{python}
+#| label: tbl-n-adl
+#| tbl-cap: "Number of the ten activities with which each person needs help. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.2.2 The order in which activities are lost: table. How many of the ten activities each person needs help with.
+# Reads outputs/results_n_adl.csv.
+tbl(read("results_n_adl.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-by-age
+#| tbl-cap: "Dependency by age band. The severe or total column is the share scoring below 40. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.3 Age and sex: table. Design based intervals.
+# Reads outputs/results_by_age.csv.
+tbl(read("results_by_age.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-by-age-sex
+#| tbl-cap: "Dependency by age band and sex. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.3 Age and sex: table. Age band by sex. Companion to the figure below.
+# Reads outputs/results_by_age_sex.csv.
+tbl(read("results_by_age_sex.csv"), unit="person", basis="weighted")
+```
+
+## A.4 Tables for the section on diagnosed conditions and emotional distress {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-ncd-count
+#| tbl-cap: "Number of the seven noncommunicable diagnoses carried. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# C.1 Diagnosed conditions in the older population: table.
+# Reads outputs/results_ncd_count.csv.
+tbl(read("results_ncd_count.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-infectious
+#| tbl-cap: "Recent infectious diagnoses over the reference period printed in each item, one month for diarrhoea and acute respiratory infection and one year for the others. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# C.1 Diagnosed conditions in the older population: table. Recent infectious diagnoses, over the reference period printed in each item: one month for diarrhoea and acute respiratory infection, one ye.
+# Reads outputs/results_infectious.csv.
+tbl(read("results_infectious.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-ncd-by-band
+#| tbl-cap: "Share of each dependency band carrying each diagnosis. Reading down a column shows how the diagnosis mix changes as dependency deepens. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# C.2 Which conditions carry dependency: table. The share of each dependency band carrying each diagnosis.
+# Reads outputs/results_ncd_by_band.csv.
+tbl(read("results_ncd_by_band.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-dependency-by-ncd-count
+#| tbl-cap: "Dependency by the number of the seven diagnoses carried. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.3 The comorbidity gradient: table. Dependency by the number of the seven diagnoses carried.
+# Reads outputs/results_dependency_by_ncd_count.csv.
+tbl(read("results_dependency_by_ncd_count.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-srq-by-band
+#| tbl-cap: "Positive screen on the twenty-item Self-Reporting Questionnaire at a cut point of six symptoms, by dependency band. The screen was answered in full by most people aged 60 and over. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.4 Mental emotional distress: table. SRQ-20, positive at a cut point of six symptoms.
+# Reads outputs/results_srq_by_band.csv.
+tbl(read("results_srq_by_band.csv"), unit="person", basis="weighted",
+    rename={"pct": "Positive on distress screen %", "n_event": "N positive on distress screen",
+            "weighted_n": "Weighted N positive on distress screen"})
+```
+
+```{python}
+#| label: tbl-srq-score
+#| tbl-cap: "Symptom count of the Self-Reporting Questionnaire by dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# C.4 Mental emotional distress: table. The SRQ-20 symptom count itself, by dependency band.
+# Reads outputs/results_srq_score_by_band.csv.
+tbl(read("results_srq_score_by_band.csv"), unit="person", basis="weighted")
+```
+
+## A.5 Tables for the section on care seeking {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-utilisation
+#| tbl-cap: "Care-seeking indicators across the five dependency bands, with the gap between the total dependency band and the independent band in the last column. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.1 Care seeking across the dependency bands: table. Each indicator across the five bands, with the gap between the total dependency band and the independent band in the last column.
+# Reads outputs/results_utilisation_by_band.csv.
+tbl(read("results_utilisation_by_band.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-disease-control
+#| tbl-cap: "Return for review and treatment among people already diagnosed. The denominator is the people with the diagnosis, named and counted in the third column, and not the whole sample. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# D.2 Returning for review, among people already diagnosed: table. Denominator is the people carrying that diagnosis, named and counted in the third column, not the whole sample.
+# Reads outputs/results_disease_control_by_band.csv.
+tbl(read("results_disease_control_by_band.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-household-facility
+#| tbl-cap: "Facility that the household reports using most in the past year, by the dependency band of the older member. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.3 Where the household goes, and whether it goes at all: table. The facility the household reports using most in the past year, by the dependency band of its older member.
+# Reads outputs/results_household_facility_by_band.csv.
+tbl(read("results_household_facility_by_band.csv"), unit="household", basis="weighted")
+```
+
+```{python}
+#| label: tbl-travel-time
+#| tbl-cap: "Reported travel time to the nearest puskesmas in minutes, by dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.3 Where the household goes, and whether it goes at all: table. Reported travel time to the nearest puskesmas, in minutes, by dependency band.
+# Reads outputs/results_travel_time_by_band.csv.
+tbl(read("results_travel_time_by_band.csv"), unit="household", basis="weighted")
+```
+
+```{python}
+#| label: tbl-disability-services
+#| tbl-cap: "Whether the household reports that the nearest facility provides a service specifically for people with disability. The question is asked of the household, so the denominator is people aged 60 and over living in households that answered. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.4 Whether the nearest facility offers anything for disability: table. Whether the household reports that its nearest facility provides a service specifically for people with disability.
+# Reads outputs/results_disability_services.csv.
+tbl(read("results_disability_services.csv"), unit="household", basis="weighted")
+```
+
+## A.6 Tables for the section on daily care and the group with nobody {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-caregiver
+#| tbl-cap: "Primary caregiver of the severely and totally dependent. The denominator is the people in the severe and total dependency bands, the only people to whom the item is put. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# F.1 Who provides the daily care: table.
+# Reads outputs/results_caregiver.csv.
+tbl(read("results_caregiver.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-nocarer-by-band
+#| tbl-cap: "Share reporting no carer within each of the two bands to which the item is put. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# F.2 The group with nobody: table. Share reporting no carer, within each of the two bands the item is asked of.
+# Reads outputs/results_nocarer_by_band.csv.
+tbl(read("results_nocarer_by_band.csv"), unit="person", basis="weighted",
+    rename={"pct": "No carer %", "n_event": "N with no carer", "weighted_n": "Weighted N with no carer"})
+```
+
+```{python}
+#| label: tbl-nocarer-profile
+#| tbl-cap: "The group with no carer and the group with a carer compared on characteristics measured for everyone. Both groups are drawn from the severe and total dependency bands, so the groups are alike in functional status by construction. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# F.2 The group with nobody: table. The two groups compared on the characteristics measured for everyone.
+# Reads outputs/results_nocarer_profile.csv.
+tbl(read("results_nocarer_profile.csv"), unit="person", basis="weighted")
+```
+
+## A.7 Tables for the section on education, coverage, place and the ecological check {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-edu-urban
+#| tbl-cap: "Dependency by education and place of residence. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.1 Education: table. Education by residence.
+# Reads outputs/results_edu_urban.csv.
+tbl(read("results_edu_urban.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-by-insurance
+#| tbl-cap: "Dependency by the health coverage recorded on the household roster. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# G.2 Health coverage: table. Dependency by the coverage recorded on the household roster.
+# Reads outputs/results_by_insurance.csv.
+tbl(read("results_by_insurance.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-insurance-profile
+#| tbl-cap: "Coverage groups with at least 30 respondents, with the diagnosis burden beside the dependency figure. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.2 Health coverage: table. Coverage groups with at least 30 respondents, with the diagnosis burden beside the dependency figure.
+# Reads outputs/results_insurance_profile.csv.
+tbl(read("results_insurance_profile.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-equity-ci
+#| tbl-cap: "Weighted concentration indices on a fractional rank of the education ladder. A negative value means that the outcome is concentrated among the less educated. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.3 The concentration index: table. Weighted concentration indices on a fractional rank of the education ladder.
+# Reads outputs/results_equity_ci.csv.
+tbl(read("results_equity_ci.csv"), unit="person", basis="weighted", prec=4)
+```
+
+```{python}
+#| label: tbl-province
+#| tbl-cap: "All provinces ranked by dependency, with design-based intervals. The independent column is the complement used by the published table. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# E.1 Dependency by province: table. All 38 provinces, ranked by dependency, with design based intervals.
+# Reads outputs/results_province.csv.
+tbl(read("results_province.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-province-extremes
+#| tbl-cap: "The five highest and five lowest provinces. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# E.1 Dependency by province: table. The five highest and five lowest provinces.
+# Reads outputs/results_province_extremes.csv.
+tbl(read("results_province_extremes.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-variance-partition
+#| tbl-cap: "Variance in individual dependency divided between provinces, between districts within provinces and between people within districts. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# E.3 Where the variation actually sits: table. Variance in individual dependency decomposed between provinces, between districts within province, and within district between people.
+# Reads outputs/results_variance_partition.csv.
+tbl(read("results_variance_partition.csv"), unit="person", basis="weighted", prec=2)
+```
+
+```{python}
+#| label: tbl-district
+#| tbl-cap: "The fifteen districts with the highest dependency among districts with at least 30 respondents aged 60 and over. Districts below that threshold are not shown at all and not shown with an unusable interval. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# E.3: table of the fifteen districts with the highest dependency (weighted share, design based).
+# Reads outputs/results_district.csv.
+dd = read("results_district.csv")
+tbl(dd.sort_values("dependent_pct", ascending=False).head(15), unit="district",
+    basis="weighted")
+```
+
+```{python}
+#| label: tbl-ecological-check
+#| tbl-cap: "The association between low education and dependency estimated at the level of persons and at the level of districts, with a within-province placebo. The placebo shuffles education within province 200 times and recomputes the district-level estimate, with a fixed seed. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# H.2 The ecological check: table. The same association estimated two ways, with a within province placebo.
+# Reads outputs/results_ecological_check.csv.
+tbl(read("results_ecological_check.csv"), unit="person or district", basis="weighted",
+    prec=3)
+```
+
+## A.8 Tables for the section on comparison with the previous wave {.unnumbered}
+
+The tables below are cited in the text and are not shown there.
+
+```{python}
+#| label: tbl-band-frames
+#| tbl-cap: "The same sets of answers banded under the SKI 2023 rule and under the Riskesdas 2018 rule rescaled to the scale of 0 to 100. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# B.3.1 The two threshold rules on the same answers: table. The same 97,339 sets of answers, banded under the SKI 2023 rule and under the Riskesdas 2018 rule rescaled to the 0 to 100 scale.
+# Reads outputs/results_band_frames.csv.
+tbl(read("results_band_frames.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-synthetic-cohort
+#| tbl-cap: "Dependency by age band in each wave under one band rule. The diagonal from 2018 to the next band in 2023 follows a cohort. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.2 Following a cohort across the two waves: table. One band rule applied to both waves, so the two columns are comparable.
+# Reads outputs/waves/synthetic_cohort.csv.
+tbl(read("waves/synthetic_cohort.csv"), unit="person", basis="weighted")
+```
+
+```{python}
+#| label: tbl-dispersion
+#| tbl-cap: "National dependency and the spread across provinces in each wave under one band rule. Provinces with fewer than 50 respondents aged 60 and over are excluded from the spread statistics. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.3 Dispersion across the two waves: table. One band rule applied to both waves.
+# Reads outputs/waves/dispersion_by_wave.csv.
+tbl(read("waves/dispersion_by_wave.csv"), unit="province", basis="weighted")
+```
+
+
+## A.9 Code map and steps to rerun the analysis {.unnumbered}
+
+The report renders from the analysis folder in RStudio or with Quarto. The default render reads the estimates already written to the outputs folder and draws every table and figure from the estimates. Setting the environment variable `ARC_REBUILD=1` before rendering repeats the cleaning, banding, estimation and the comparison with the published tables from the survey files, a step that takes about eight to ten minutes and stops without writing output if any published figure is missed. The survey files are read, never written, from the Dataverse through one variable, `ARC_DATAVERSE`, and no other file outside the folder is read. Setting `ARC_SHOW_CODE=1` prints every script of the analysis, folded, at the end of the appendix and the code of each figure under the figure.
+
+| File | Role | Reads | Writes |
+|---|---|---|---|
+| `Functional_Dependency_SKI2023.qmd`, `sections/*.qmd` | Paper text, numbered exhibits and citations | Estimates in `outputs/`, `references.bib` | `Functional_Dependency_SKI2023.html` |
+| `py/extract_published_tables.py` | Copies Tables 8.17 and 8.18 of the SKI 2023 report from the report PDF | The published report | `data/published_tables_ski2023.json` |
+| `py/engine_functional_dependency.py` | Cleaning, scoring, banding, all estimates, the wave comparison and the comparison with the published tables | The SKI 2023 and Riskesdas files through `ARC_DATAVERSE`, `data/published_tables_ski2023.json` | `outputs/*.csv`, `outputs/waves/`, `outputs/anchor.json`, `outputs/_numbers.json` |
+| `py/design_constants.py` | Sizes of the two source files and the sampling-design counts quoted in the Data section | The SKI 2023 and Riskesdas 2018 files | `outputs/design_constants.json` |
+| `py/make_figs.py` | One function per figure, with explicit black axes | `outputs/`, `geo/` | Figures in the paper, `outputs/figs/*.svg` when run alone |
+| `py/paper_text.py` | Looks up and formats every number in the prose and records each value shown | `outputs/` | `outputs/narrative_numbers.csv` |
+| `py/arc_mpl.py`, `py/arc_report_quarto.css`, `py/paper.css`, `py/_arc/`, `py/arc_figcode.py` | Chart, table and page styling and the folded code under each figure | No research data | Presentation only |
+| `_quarto.yml`, `py/apa.csl`, `py/mobile_toc.html`, `references.bib` | Project, citation and navigation mechanics | Bibliographic records | Rendered references and navigation |
+
+The estimates in `outputs/` are the estimates of the analysis that the engine wrote on the date recorded in `outputs/_numbers.json`, and the default render does not recompute the estimates. The only stochastic step is the ecological placebo, and the placebo uses a fixed seed. The packages and versions of the environment are pinned in `data/requirements_lock.txt` one folder above the analysis folder.
+
+```{python}
+#| label: analysis-session
+#| output: asis
+#| echo: false
+# Software and sources of this render, reported inside the technical appendix only.
+import platform
+import importlib.metadata as _md
+_pk = ["pandas", "numpy", "pyreadstat", "matplotlib", "geopandas", "scipy"]
+print("Software of the render: Python " + platform.python_version() + "; "
+      + ", ".join(f"{p} {_md.version(p)}" for p in _pk) + ".\n")
+print("Estimates written on " + N["_meta"]["generated"] + " from " + N["_meta"]["source"]
+      + ", with the household roster and household files in the same folder.\n")
+```
+
+```{python}
+#| label: code-listing
+#| output: asis
+#| echo: false
+# Code of the analysis, printed folded and only when ARC_SHOW_CODE is 1: every script of the flow, in the order in which they run.
+import os
+if os.environ.get("ARC_SHOW_CODE") == "1":
+    print("\n**The scripts that make the numbers follow, folded, in the order in which they run.**\n")
+    for f in ["py/extract_published_tables.py", "py/engine_functional_dependency.py", "py/design_constants.py",
+              "py/make_figs.py", "py/paper_text.py"]:
+        print("<details><summary>" + f + "</summary>\n\n```python\n" + open(f).read() + "\n```\n\n</details>\n")
+```

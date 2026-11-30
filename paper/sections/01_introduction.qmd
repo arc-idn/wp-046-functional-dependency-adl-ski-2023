@@ -1,0 +1,17 @@
+# Introduction
+
+Population ageing brings the question of who helps older people with daily activities into national planning. Older people lose function through disease, frailty and disability, and the amount of help older people need depends on how much function remains [@fried2004; @who2015]. In Indonesia, help comes mainly from the household because spouses and adult children usually care for older people who cannot manage alone [@yiengprugsawan2022; @jain2023]. To plan a long-term-care benefit, the government needs to know how many older people depend on another person and how severe dependency is. The government also needs to know the accompanying diagnoses, whether dependent older people reach health services and who cares for dependent older people.
+
+Two kinds of evidence address part of the question. National health insurance claims record the services older people use, but contain no measure of function, so claims cannot distinguish older people who need help from older people who do not. National household surveys using the Washington Group approach measure difficulty with seeing, hearing and walking. The approach identifies people who may need adaptation and assistive devices but does not measure whether someone needs another person's help [@madans2011]. Research has compared trends in functional limitation among adults aged 45 and over across six Asia-Pacific countries, including Indonesia [@ishida2025]. Village services are associated with age-related disability among older Indonesians [@puspitasari2023]. None of the sources measures dependency, diagnoses, care seeking and caregiving in the same respondents.
+
+The Indonesia Health Survey 2023 (Survei Kesehatan Indonesia, SKI 2023) fills part of the gap [@ski2023]. The survey asked every respondent aged 60 and over about the ten activities in the Barthel Index. The index records whether people can feed, groom, bathe, dress, use the toilet, control bladder and bowel, transfer, walk and climb stairs unaided [@mahoney1965; @collin1988]. The survey also records diagnosed conditions, a screen for emotional distress, care-seeking indicators, household facility use, education, work and health coverage. The survey asks who provides daily care to the severely dependent. Riskesdas 2018, the previous national survey, used the same ten activities with a different answer format and threshold for independence [@riskesdas2018]. The two surveys therefore allow a comparison of two waves if the scoring rules are aligned.
+
+The analysis addresses seven research questions.
+
+1. How common is functional dependency among Indonesians aged 60 and over, how are Barthel scores distributed beyond the mean, and which activities fail first?
+2. How does Barthel dependency relate to Washington Group disability in the same people, and where do the two measures disagree?
+3. Which diagnosed conditions do dependent older people have, and which conditions are associated with dependency beyond simply being common?
+4. Does care seeking rise or fall as dependency deepens?
+5. Who provides daily care to the severely dependent, and how many severely dependent people have no carer?
+6. How do education, health coverage, work, household structure, residence and province relate to dependency, and how much variation in dependency lies between places?
+7. Is the measure comparable with the previous wave, and what does a like-for-like comparison show?

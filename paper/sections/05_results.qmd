@@ -1,0 +1,801 @@
+# Results
+
+## How common is dependency, and which activities fail first {#sec-res-prevalence}
+
+Functional dependency affects `{python} n("dependent_any_pct", 2)` per cent of Indonesians aged 60 and over, a weighted `{python} calc("dependent_any_millions", V("dependent_any_n_weighted") / 1e6, 2)` million people. Severe or total dependency affects `{python} n("dependent_severe_pct", 2)` per cent of older people, or `{python} calc("dependent_severe_millions", V("dependent_severe_n_weighted") / 1e6, 2)` million people. The four dependent bands vary in size (@tbl-band-overall and @fig-bands). Among older people, the mild band has `{python} n("band_mild_pct", 2)` per cent vs `{python} n("band_moderate_pct", 2)` per cent in the moderate band, while the total band's `{python} n("band_total_pct", 2)` per cent exceeds the severe band's `{python} n("band_severe_pct", 2)` per cent. Dependency therefore does not fall steadily by band.
+
+```{python}
+#| label: tbl-band-overall
+#| tbl-cap: "Dependency bands of the SKI 2023 national report among people aged 60 and over. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.1 How much dependency, and the shape of the score: table. The five bands of Laporan SKI 2023 chapter 8 section 8.4.
+# Reads outputs/results_band_overall.csv.
+tbl(read("results_band_overall.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-bands
+#| fig-cap: "Composition of the older population by dependency band. The left panel shows the full composition, and the right panel drops the independent band so that the four dependent bands can be read at their own scale. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.1 How much dependency, and the shape of the score: figure, drawn by py/make_figs.py fig_bands().
+# Reads outputs/results_band_overall.csv; the caption below it names the unit and the weighting.
+show(F.fig_bands())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_bands")
+```
+
+
+Barthel scores cluster at the top of the scale, so the mean describes the distribution poorly (@tbl-score-summary and @fig-score-distribution). Among older Indonesians, `{python} n("pct_score_100", 2)` per cent score the full 100. The median and 25th percentile both equal `{python} n("barthel_median", 0)`, so at least half of the distribution sits at one value. The weighted mean of `{python} n("barthel_mean", 2)` is arithmetically correct but descriptively uninformative, because almost nobody scores near the mean. Group means mostly reflect how far the few dependent scores extend down the scale. The share dependent is better for group comparisons.
+
+```{python}
+#| label: tbl-score-summary
+#| tbl-cap: "Weighted mean, standard deviation and quartiles of the Barthel score from 0 to 100. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.1.1 The mean is the wrong summary: table. Weighted mean, standard deviation and quartiles of the 0 to 100 Barthel score.
+# Reads outputs/results_score_summary.csv.
+tbl(read("results_score_summary.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-score-distribution
+#| fig-cap: "Distribution of the Barthel score. The distribution is a spike at the ceiling with a long thin tail and not a curve around a centre. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.1.1 The mean is the wrong summary: figure, drawn by py/make_figs.py fig_score_distribution().
+# Reads outputs/results_score_distribution.csv; the caption below it names the unit and the weighting.
+show(F.fig_score_distribution())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_score_distribution")
+```
+
+
+The activities differ in how often people need help (@fig-items and @tbl-items). Among older people, help is most common with stairs at `{python} item("Stairs", "Any dependency %")` per cent, followed by transfer between bed and chair at `{python} item("Transfer (bed to chair)", "Any dependency %")` per cent and bladder control at `{python} item("Bladder control", "Any dependency %")` per cent. Help with level-ground walking, toilet use and bowel control is needed by `{python} item("Mobility on level ground", "Any dependency %")`, `{python} item("Toilet use", "Any dependency %")` and `{python} item("Bowel control", "Any dependency %")` per cent, respectively. Help with feeding, grooming and bathing is least common, at `{python} item("Feeding", "Any dependency %")`, `{python} item("Grooming", "Any dependency %")` and `{python} item("Bathing", "Any dependency %")` per cent. The two binary items, grooming and bathing, give the same rates for any dependency and full inability. The coarser scale partly accounts for the low rates, so the rates cannot be read as differences in ease alone.
+
+```{python}
+#| label: fig-items
+#| fig-cap: "Share needing help with each activity, with design-based intervals. The inner bar is the share who cannot do the activity at all. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.2 Which activities fail, and in what order: figure, drawn by py/make_figs.py fig_items().
+# Reads outputs/results_items.csv; the caption below it names the unit and the weighting.
+show(F.fig_items())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_items")
+```
+
+
+The bands show the order of activity loss (@fig-item-by-band). Among mildly dependent people, help is needed most often with stairs (`{python} t("results_item_by_band", "Dependency band", "Mild", "Stairs", 1)` per cent), toilet use (`{python} t("results_item_by_band", "Dependency band", "Mild", "Toilet use", 1)` per cent) and transfer (`{python} t("results_item_by_band", "Dependency band", "Mild", "Transfer (bed to chair)", 1)` per cent), and least often with bathing (`{python} t("results_item_by_band", "Dependency band", "Mild", "Bathing", 1)` per cent), feeding (`{python} t("results_item_by_band", "Dependency band", "Mild", "Feeding", 1)` per cent) and grooming (`{python} t("results_item_by_band", "Dependency band", "Mild", "Grooming", 1)` per cent). More than 80 per cent of severely dependent people need help with eight of ten activities, while bowel control at `{python} t("results_item_by_band", "Dependency band", "Severe", "Bowel control", 1)` per cent and bladder control at `{python} t("results_item_by_band", "Dependency band", "Severe", "Bladder control", 1)` per cent are the last to fail. For every activity, at least `{python} calc("lowest share in the total band", min(T("results_item_by_band", "Dependency band", "Total", c) for c in ["Bowel control", "Bladder control", "Grooming", "Toilet use", "Feeding", "Transfer (bed to chair)", "Mobility on level ground", "Dressing", "Stairs", "Bathing"]), 1)` per cent of totally dependent people need help. The progression shows what a benefit package would have to cover at each level of dependency.
+
+```{python}
+#| label: fig-item-by-band
+#| fig-cap: "Share needing help with each activity by dependency band. Reading down a column shows the point at which each activity gives way. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.2.2 The order in which activities are lost: figure, drawn by py/make_figs.py fig_item_by_band().
+# Reads outputs/results_item_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_item_by_band())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_item_by_band")
+```
+
+
+The number of activities needing help is also skewed (@fig-n-adl). Of older people, `{python} t("results_n_adl", "Activities needing help", "0.0", "Weighted %")` per cent need help with none of the ten, `{python} t("results_n_adl", "Activities needing help", "1.0", "Weighted %")` per cent with one and `{python} t("results_n_adl", "Activities needing help", "10.0", "Weighted %")` per cent with all ten, so a distinct group needs help with every activity.
+
+```{python}
+#| label: fig-n-adl
+#| fig-cap: "Number of activities needing help. Zero is drawn in grey to keep the value separate from the counts that represent dependency. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# A.2.2 The order in which activities are lost: figure, drawn by py/make_figs.py fig_n_adl().
+# Reads outputs/results_n_adl.csv; the caption below it names the unit and the weighting.
+show(F.fig_n_adl())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_n_adl")
+```
+
+
+Dependency roughly doubles with each decade of age (@fig-by-age). Dependency affects `{python} age("60-69")` per cent at ages 60 to 69, `{python} age("70-79")` per cent at 70 to 79, `{python} age("80-89")` per cent at 80 to 89 and `{python} age("90+")` per cent at 90 and over. The severe and total share follows the same pattern at about a third to two-fifths of the level, from `{python} age("60-69", "severe_pct")` per cent to `{python} age("90+", "severe_pct")` per cent.
+
+```{python}
+#| label: fig-by-age
+#| fig-cap: "Dependency by age band, with design-based intervals. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.3 Age and sex: figure, drawn by py/make_figs.py fig_by_age().
+# Reads outputs/results_by_age.csv; the caption below it names the unit and the weighting.
+show(F.fig_by_age())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_by_age")
+```
+
+
+Dependency is more common among women than men overall, at `{python} t("results_by_sex", "sex", "Female", "pct")` per cent vs `{python} t("results_by_sex", "sex", "Male", "pct")` per cent, but the gap is absent at the youngest ages and does not hold at the oldest (@fig-age-sex and @tbl-by-sex). At ages 60 to 69, dependency is the same for women and men, at `{python} tm("results_by_age_sex", {"age_band": "60-69", "sex": "Female"}, "pct")` per cent vs `{python} tm("results_by_age_sex", {"age_band": "60-69", "sex": "Male"}, "pct")` per cent. The gap opens from age 70, at `{python} tm("results_by_age_sex", {"age_band": "70-79", "sex": "Female"}, "pct")` per cent for women vs `{python} tm("results_by_age_sex", {"age_band": "70-79", "sex": "Male"}, "pct")` per cent for men. The gap widens at ages 80 to 89, to `{python} tm("results_by_age_sex", {"age_band": "80-89", "sex": "Female"}, "pct")` per cent for women vs `{python} tm("results_by_age_sex", {"age_band": "80-89", "sex": "Male"}, "pct")` per cent for men. At ages 90 and over, dependency is `{python} tm("results_by_age_sex", {"age_band": "90+", "sex": "Male"}, "pct")` per cent for men vs `{python} tm("results_by_age_sex", {"age_band": "90+", "sex": "Female"}, "pct")` per cent for women, with overlapping intervals. Women also live longer, so the ratio of dependent women to dependent men, `{python} calc("female to male dependent count ratio", T("results_by_sex", "sex", "Female", "weighted_n") / T("results_by_sex", "sex", "Male", "weighted_n"))`, exceeds the ratio of the rates, `{python} calc("female to male rate ratio", T("results_by_sex", "sex", "Female", "pct") / T("results_by_sex", "sex", "Male", "pct"))`. The older age structure of the female population does not explain the gap within the bands, because the comparison holds age constant. Older women are also more often widowed and have had less schooling, so the sex difference is descriptive and the comparison adjusts for neither characteristic.
+
+```{python}
+#| label: fig-age-sex
+#| fig-cap: "Dependency by age band and sex, with design-based bands. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.3 Age and sex: figure, drawn by py/make_figs.py fig_age_sex().
+# Reads outputs/results_by_age_sex.csv; the caption below it names the unit and the weighting.
+show(F.fig_age_sex())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_age_sex")
+```
+
+
+```{python}
+#| label: tbl-by-sex
+#| tbl-cap: "Dependency by sex, all ages 60 and over. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.3 Age and sex: table. Both sexes, all ages 60 and over.
+# Reads outputs/results_by_sex.csv.
+tbl(read("results_by_sex.csv"), unit="person", basis="weighted")
+```
+
+
+Residence, marital status and work status show smaller or less certain gaps (@tbl-by-urban, @tbl-by-marital and @tbl-by-work). Urban and rural dependency are similar at `{python} t("results_by_urban", "urban", "Urban", "pct")` vs `{python} t("results_by_urban", "urban", "Rural", "pct")` per cent, matching the published report. Dependency varies more by marital status, from `{python} t("results_by_marital", "marital", "Divorced", "pct")` per cent among divorced people to `{python} t("results_by_marital", "marital", "Widowed", "pct")` per cent among widowed people. Dependency varies still more by work status, from `{python} t("results_by_work", "work", "Labourer, driver or domestic worker", "pct")` per cent among labourers, drivers and domestic workers to `{python} t("results_by_work", "work", "Not working", "pct")` per cent among people who are not working. Widowhood and stopping work partly reflect age because both are consequences of ageing as much as exposures, so the comparisons are descriptive and do not show effects.
+
+```{python}
+#| label: tbl-by-urban
+#| tbl-cap: "Dependency by place of residence. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.4 Residence, marital status and work: table.
+# Reads outputs/results_by_urban.csv.
+tbl(read("results_by_urban.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: tbl-by-marital
+#| tbl-cap: "Dependency by marital status. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.4 Residence, marital status and work: table.
+# Reads outputs/results_by_marital.csv.
+tbl(read("results_by_marital.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: tbl-by-work
+#| tbl-cap: "Dependency by work status as recorded on the household roster. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# A.4 Residence, marital status and work: table. Work status as recorded on the household roster.
+# Reads outputs/results_by_work.csv.
+tbl(read("results_by_work.csv"), unit="person", basis="weighted")
+```
+
+
+The estimate of dependency depends far more on the definition than on the weighting (@fig-sensitivity and @tbl-sensitivity). Across specifications, dependency among older Indonesians ranges from `{python} n("sens_lo", 2)` per cent to `{python} n("sens_hi", 2)` per cent, a factor of `{python} calc("ratio of highest to lowest specification", V("sens_hi") / V("sens_lo"), 0)`. Moving the threshold from below 80 to below 90 adds `{python} t("results_sensitivity", "Specification", "Dependency below 90", "Difference from the published rule")` percentage points, and counting anyone who loses even one point raises the estimate to `{python} t("results_sensitivity", "Specification", "Dependency below 100, any lost point", "Weighted %")` per cent. The unweighted estimate differs from the weighted estimate by `{python} calc("absolute unweighted minus weighted difference", abs(T("results_sensitivity", "Specification", "Published rule, unweighted", "Difference from the published rule")))` percentage points. The report uses the published rule near the low end of the range, so the figures remain comparable with the published tables. The range reflects the choice of definition, without showing uncertainty about the population, so the report gives the range in place of a single estimate with a confidence interval.
+
+```{python}
+#| label: fig-sensitivity
+#| fig-cap: "Dependency under alternative definitions of the same ten answers. The published rule is marked, and every other point reads the same answers under a different threshold. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# F0.2 The case definition applied, broad and strict: figure, drawn by py/make_figs.py fig_sensitivity().
+# Reads outputs/results_sensitivity.csv; the caption below it names the unit and the weighting.
+show(F.fig_sensitivity())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_sensitivity")
+```
+
+
+```{python}
+#| label: tbl-sensitivity
+#| tbl-cap: "The same ten answers under eight specifications. The published rule is the row with a difference of zero. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# H.1 The specification band: table. The same ten answers under eight specifications.
+# Reads outputs/results_sensitivity.csv.
+tbl(read("results_sensitivity.csv"), unit="person", basis="weighted")
+```
+
+
+## How the Barthel Index relates to the Washington Group measure {#sec-res-instruments}
+
+The Barthel Index and Washington Group items yield similar totals but identify different people (@tbl-wg-domains, @tbl-instrument-agreement and @fig-instrument-agreement). Severe difficulty or inability in seeing, hearing or walking affects `{python} n("wg_any_pct", 2)` per cent of older Indonesians, compared with `{python} n("dependent_any_pct", 2)` per cent who score below 80 on the Barthel Index. Seeing leads the three domains at `{python} t("results_wg_domains", "Domain", "Seeing", "Severe difficulty or unable %")` per cent, ahead of hearing at `{python} t("results_wg_domains", "Domain", "Hearing", "Severe difficulty or unable %")` per cent and walking at `{python} t("results_wg_domains", "Domain", "Walking", "Severe difficulty or unable %")` per cent. Both instruments flag only `{python} n("instrument_kappa_like", 1)` per cent of people flagged by either. Of older people, `{python} n("dep_only_pct", 2)` per cent are dependent on the Barthel Index alone, `{python} n("wg_only_pct", 2)` per cent meet only the Washington Group threshold, and `{python} calc("dependent on both instruments", V("dependent_any_pct") - V("dep_only_pct"))` per cent meet both, so `{python} t("results_instrument_agreement", "Classification", "Neither", "Weighted %")` per cent meet neither.
+
+```{python}
+#| label: tbl-wg-domains
+#| tbl-cap: "Severe difficulty or complete inability in the three Washington Group domains, taken with the aid where an aid is used. The aid column counts the people routed to the aided follow-up. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# B.1 The Washington Group items beside the Barthel index: table. Severe difficulty or complete inability, taken aided where an aid is used, which is the definition the published report applies in its section 8.1.
+# Reads outputs/results_wg_domains.csv.
+tbl(read("results_wg_domains.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: tbl-instrument-agreement
+#| tbl-cap: "The Barthel Index and the Washington Group items crossed over the same people aged 60 and over. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# B.1 The Washington Group items beside the Barthel index: table. The two instruments crossed over the same 97,339 people.
+# Reads outputs/results_instrument_agreement.csv.
+tbl(read("results_instrument_agreement.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-instrument-agreement
+#| fig-cap: "Who each instrument counts (left) and the three Washington Group domains with design-based intervals (right). Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# B.1 The Washington Group items beside the Barthel index: figure, drawn by py/make_figs.py fig_instrument_agreement().
+# Reads outputs/results_instrument_agreement.csv, results_wg_domains.csv; the caption below it names the unit and the weighting.
+show(F.fig_instrument_agreement())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_instrument_agreement")
+```
+
+
+The instruments disagree because the items ask about different things (@tbl-wg-vs-band). The Washington Group items count people with severe sight loss who have adapted the home or people with severe hearing loss, although both groups can often perform all ten activities of daily living unaided. The Barthel Index counts a continent person who needs help to transfer out of bed, although the person may report no severe difficulty in seeing, hearing or walking. The instruments differ because Washington Group items for older people omit self-care. The self-care item belongs to the module for younger ages and is not asked of people aged 60 and over.
+
+```{python}
+#| label: tbl-wg-vs-band
+#| tbl-cap: "Dependency band by Washington Group status, as a share of the whole older population. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# B.2 Where the two instruments disagree, and why: table. The full cross-tabulation of dependency band by Washington Group status, as a share of the whole older population.
+# Reads outputs/results_wg_vs_band.csv.
+tbl(read("results_wg_vs_band.csv"), unit="person", basis="weighted", prec=3)
+```
+
+
+The share each measure identifies depends on age (@fig-wg-by-age and @tbl-wg-by-age). The Washington Group items identify more people than the Barthel Index at every age up to 89. The shares are `{python} t("results_wg_by_age", "age_band", "60-69", "pct")` per cent vs `{python} t("results_wg_by_age", "age_band", "60-69", "barthel_dependent_pct")` per cent at ages 60 to 69 and `{python} t("results_wg_by_age", "age_band", "80-89", "pct")` per cent vs `{python} t("results_wg_by_age", "age_band", "80-89", "barthel_dependent_pct")` per cent at ages 80 to 89. At ages 90 and over, the Barthel Index identifies more, at `{python} t("results_wg_by_age", "age_band", "90+", "barthel_dependent_pct")` per cent vs `{python} t("results_wg_by_age", "age_band", "90+", "pct")` per cent. The choice of instrument therefore changes both the size and age profile of the population a service would serve. The Washington Group items identify people who need adaptation, assistive devices and accessible services, while the Barthel Index identifies people who need another person's help. A benefit based on the Washington Group items would therefore fund equipment for a population mostly independent in daily activities, while a Barthel Index benefit would miss sensory disability captured by the Washington Group items. The overlap is about a fifth of everyone flagged by either instrument.
+
+```{python}
+#| label: fig-wg-by-age
+#| fig-cap: "Washington Group disability and Barthel dependency by age band. The two series cross, so the instrument that reports more disability depends on the age band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# B.2 Where the two instruments disagree, and why: figure, drawn by py/make_figs.py fig_wg_by_age().
+# Reads outputs/results_wg_by_age.csv; the caption below it names the unit and the weighting.
+show(F.fig_wg_by_age())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_wg_by_age")
+```
+
+
+```{python}
+#| label: tbl-wg-by-age
+#| tbl-cap: "Washington Group disability and Barthel dependency by age band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# B.2 Where the two instruments disagree, and why: table. Both instruments by age band.
+# Reads outputs/results_wg_by_age.csv.
+tbl(read("results_wg_by_age.csv"), unit="person", basis="weighted",
+    rename={"pct": "Washington Group disability %", "n_event": "N with disability",
+            "weighted_n": "Weighted N with disability"})
+```
+
+
+The ten Barthel activities behave as one scale (@tbl-internal-consistency and @fig-internal-consistency). Cronbach's alpha for the ten activities is `{python} n("cronbach_alpha", 2)`, and each activity correlates with the sum of the other nine. Dressing has the highest corrected correlation at `{python} t("results_internal_consistency", "Activity", "Dressing", "Corrected item rest correlation", 3)`, followed by toilet use at `{python} t("results_internal_consistency", "Activity", "Toilet use", "Corrected item rest correlation", 3)`, transfer at `{python} t("results_internal_consistency", "Activity", "Transfer (bed to chair)", "Corrected item rest correlation", 3)` and mobility at `{python} t("results_internal_consistency", "Activity", "Mobility on level ground", "Corrected item rest correlation", 3)`. The continence items have the lowest, at `{python} t("results_internal_consistency", "Activity", "Bowel control", "Corrected item rest correlation", 3)` for bowel control and `{python} t("results_internal_consistency", "Activity", "Bladder control", "Corrected item rest correlation", 3)` for bladder control, consistent with the late failure of the continence items in the bands. The continence items therefore contribute to the total score but behave slightly differently from the other items.
+
+```{python}
+#| label: fig-internal-consistency
+#| fig-cap: "Corrected item rest correlation of the ten Barthel activities. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# B.3 Internal consistency of the Barthel battery: figure, drawn by py/make_figs.py fig_internal_consistency().
+# Reads outputs/results_internal_consistency.csv; the caption below it names the unit and the weighting.
+show(F.fig_internal_consistency())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_internal_consistency")
+```
+
+
+```{python}
+#| label: tbl-internal-consistency
+#| tbl-cap: "Corrected correlation of each Barthel activity with the sum of the other nine, on the parsed item points of complete responses, unweighted. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; unweighted counts."
+# B.3 Internal consistency of the Barthel battery: table. Corrected item rest correlations on the parsed item points, complete responses, unweighted.
+# Reads outputs/results_internal_consistency.csv.
+tbl(read("results_internal_consistency.csv"), unit="activity", basis="sample")
+```
+
+
+## Which diagnosed conditions carry dependency {#sec-res-conditions}
+
+Dependency is far more common with diagnosed stroke than with any other diagnosed condition, and a condition's frequency says little about dependency among people with the diagnosis. Among older people, hypertension is by far the commonest diagnosis at `{python} n("ncd_most_common_pct", 2)` per cent, followed by diabetes at `{python} cond("Diabetes", "Prevalence %")` per cent and heart disease at `{python} cond("Heart disease", "Prevalence %")` per cent, with cancer and chronic kidney disease uncommon at `{python} cond("Cancer", "Prevalence %")` and `{python} cond("Chronic kidney disease", "Prevalence %")` per cent (@tbl-ncd-prevalence). Among people diagnosed with stroke, `{python} n("ncd_most_dependency_pct", 2)` per cent are dependent, `{python} n("ncd_most_dependency_ratio", 1)` times the population figure, and `{python} cond("Stroke", "Severe or total % among diagnosed")` per cent are severely or totally dependent, more than ten times the population rate of `{python} n("dependent_severe_pct", 2)` per cent (@fig-ncd). Chronic kidney disease is next at `{python} cond("Chronic kidney disease", "Ratio to the population figure")` times the population figure, followed by cancer at `{python} cond("Cancer", "Ratio to the population figure")`, heart disease at `{python} cond("Heart disease", "Ratio to the population figure")`, diabetes at `{python} cond("Diabetes", "Ratio to the population figure")`, hypertension at `{python} cond("Hypertension", "Ratio to the population figure")` and asthma at `{python} cond("Asthma", "Ratio to the population figure")`. Hypertension affects `{python} calc("hypertension to stroke prevalence ratio", T("results_ncd_prevalence", "Condition", "Hypertension", "Prevalence %") / T("results_ncd_prevalence", "Condition", "Stroke", "Prevalence %"), 1)` times as many older people as stroke but says much less about whether a person needs help getting out of bed.
+
+The condition figures count diagnoses only. A diagnosis records what a doctor has told a person, so the record reflects contact with health services as well as disease. Groups with little contact may therefore appear to have little disease. Among older Indonesians, `{python} n("multimorbid_pct", 2)` per cent have two or more of the seven recorded diagnoses (@tbl-ncd-count). Recent infectious diagnoses appear separately in @tbl-infectious, because the two sets of diagnoses use different reference periods and the prevalences cannot be summed.
+
+```{python}
+#| label: tbl-ncd-prevalence
+#| tbl-cap: "Diagnosed conditions among people aged 60 and over, ever diagnosed by a doctor and self-reported. The last four columns switch the denominator to the people with the diagnosis. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.1 Diagnosed conditions in the older population: table. Ever diagnosed by a doctor, self-reported.
+# Reads outputs/results_ncd_prevalence.csv.
+tbl(read("results_ncd_prevalence.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-ncd
+#| fig-cap: "Dependency among people with each diagnosis. The grey point is the figure for everyone aged 60 and over, and the distance to the coloured point is the excess dependency carried by people with the diagnosis. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.2 Which conditions carry dependency: figure, drawn by py/make_figs.py fig_ncd().
+# Reads outputs/results_case_definitions.csv, results_ncd_prevalence.csv; the caption below it names the unit and the weighting.
+show(F.fig_ncd())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_ncd")
+```
+
+
+The diagnosis mix changes as dependency deepens (@fig-ncd-by-band and @tbl-ncd-by-band). Stroke prevalence rises from `{python} t("results_ncd_by_band", "Dependency band", "Independent", "Stroke", 1)` per cent in the independent band to `{python} t("results_ncd_by_band", "Dependency band", "Mild", "Stroke", 1)` per cent in the mild band, `{python} t("results_ncd_by_band", "Dependency band", "Severe", "Stroke", 1)` per cent in the severe band and `{python} t("results_ncd_by_band", "Dependency band", "Total", "Stroke", 1)` per cent in the total band. Hypertension rises from `{python} t("results_ncd_by_band", "Dependency band", "Independent", "Hypertension", 1)` per cent in the independent band to `{python} t("results_ncd_by_band", "Dependency band", "Mild", "Hypertension", 1)` per cent in the mild band and then stays between `{python} calc("lowest hypertension share in the dependent bands", min(T("results_ncd_by_band", "Dependency band", b, "Hypertension") for b in ["Mild", "Moderate", "Severe", "Total"]), 1)` and `{python} calc("highest hypertension share in the dependent bands", max(T("results_ncd_by_band", "Dependency band", b, "Hypertension") for b in ["Mild", "Moderate", "Severe", "Total"]), 1)` per cent. Deeper dependency therefore corresponds mainly to a larger share with stroke.
+
+```{python}
+#| label: fig-ncd-by-band
+#| fig-cap: "Diagnosis mix by dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# C.2 Which conditions carry dependency: figure, drawn by py/make_figs.py fig_ncd_by_band().
+# Reads outputs/results_ncd_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_ncd_by_band())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_ncd_by_band")
+```
+
+
+Dependency rises with every additional diagnosis (@fig-ncd-count and @tbl-dependency-by-ncd-count). Dependency is `{python} n("dep_0ncd", 2)` per cent with no recorded diagnosis, `{python} t("results_dependency_by_ncd_count", "ncd_group", "1", "pct")` per cent with one, `{python} t("results_dependency_by_ncd_count", "ncd_group", "2", "pct")` per cent with two and `{python} n("dep_3ncd", 2)` per cent with three or more, a roughly sixfold difference across the extremes. The data do not establish the direction of the relationship. Several conditions can produce dependency, and dependency brings people into contact with services where diagnoses are made. Both explanations are therefore consistent with the results, and a cross-section cannot distinguish the explanations.
+
+```{python}
+#| label: fig-ncd-count
+#| fig-cap: "Dependency by the number of diagnoses carried, with design-based intervals. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.3 The comorbidity gradient: figure, drawn by py/make_figs.py fig_ncd_count().
+# Reads outputs/results_dependency_by_ncd_count.csv; the caption below it names the unit and the weighting.
+show(F.fig_ncd_count())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_ncd_count")
+```
+
+
+Emotional distress is also more common among dependent older people (@fig-srq, @tbl-srq-by-band and @tbl-srq-score). On the twenty-item questionnaire, `{python} n("srq_overall", 2)` per cent of older Indonesians screen positive. The share is `{python} n("srq_independent", 2)` per cent in the independent band vs `{python} n("srq_total", 2)` per cent in the total dependency band, more than four times as high. The highest share is in the severe band, at `{python} t("results_srq_by_band", "band", "Severe", "pct")` per cent. The questionnaire mixes somatic and psychological items, so physical burden may contribute to the gradient twice. The symptom count table shows the distribution shift beside the positive rate.
+
+```{python}
+#| label: fig-srq
+#| fig-cap: "Positive distress screen by dependency band, with design-based intervals. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# C.4 Mental emotional distress: figure, drawn by py/make_figs.py fig_srq().
+# Reads outputs/results_srq_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_srq())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_srq")
+```
+
+
+## Care seeking across the dependency bands {#sec-res-care}
+
+Care seeking falls as dependency deepens, and lack of need does not explain the fall. SKI 2023 has no general outpatient or inpatient question for people aged 60 and over, so the comparison uses dental attendance, medicine bought without a prescription, traditional health care, and household inpatient admission and facility use (@tbl-utilisation and @fig-utilisation). Dental attendance declines from `{python} ut("Saw a dental professional in the past year", "Independent")` per cent among independent people to `{python} ut("Saw a dental professional in the past year", "Total")` per cent among totally dependent people. Buying medicine without a prescription falls from `{python} ut("Bought medicine without a prescription in the past year", "Independent")` to `{python} ut("Bought medicine without a prescription in the past year", "Total")` per cent, and traditional health care falls from `{python} ut("Used traditional health care in the past year", "Independent")` to `{python} ut("Used traditional health care in the past year", "Total")` per cent. Household inpatient admission is the exception, because rates rise from `{python} ut("Household reports inpatient admission", "Independent")` per cent with independent older members to `{python} ut("Household reports inpatient admission", "Total")` per cent with totally dependent older members, peaking at `{python} ut("Household reports inpatient admission", "Moderate")` per cent in the moderate band. Routine self-initiated outpatient contact therefore falls while hospital admission increases, shifting contact towards the most acute and most expensive form.
+
+Buying an antibiotic without a prescription is the only individual indicator with no gradient. The share stays between `{python} calc("lowest antibiotic share across bands", min(T("results_utilisation_by_band", "Indicator", "Bought an antibiotic without a prescription", c) for c in ["Independent", "Mild", "Moderate", "Severe", "Total"]), 0)` and `{python} calc("highest antibiotic share across bands", max(T("results_utilisation_by_band", "Indicator", "Bought an antibiotic without a prescription", c) for c in ["Independent", "Mild", "Moderate", "Severe", "Total"]), 0)` per cent across the five bands. Another household member can obtain antibiotics for an older person without the older person leaving home, so the pattern fits the decline in older people's own contact. SKI 2023 lacks a general attendance question for people aged 60 and over. Susenas asks about attendance and claims record attendance directly, so other sources can provide an overall visit rate for the age group. Only SKI 2023 can show attendance by measured functional status.
+
+```{python}
+#| label: fig-utilisation
+#| fig-cap: "Care-seeking indicators by dependency band. A line sloping down from left to right means that the more dependent use less. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.1 Care seeking across the dependency bands: figure, drawn by py/make_figs.py fig_utilisation().
+# Reads outputs/results_utilisation_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_utilisation())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_utilisation")
+```
+
+
+The review items rule out the interpretation that the most dependent simply need less care. The review questions apply only to people already diagnosed with the condition, so everyone in the denominator has a documented clinical reason for service contact (@tbl-disease-control and @fig-disease-control). Among people diagnosed with hypertension, `{python} n("ht_control_independent", 2)` per cent of independent people return for review, compared with `{python} t("results_disease_control_by_band", "Indicator", "Returns for hypertension review", "Severe")` per cent of severely dependent people and `{python} n("ht_control_total", 2)` per cent of totally dependent people. The gap between the independent and total bands is `{python} n("ht_control_gap", 2)` percentage points. Among people diagnosed with diabetes, the fall is steeper, from `{python} t("results_disease_control_by_band", "Indicator", "Returns for diabetes review", "Independent")` to `{python} t("results_disease_control_by_band", "Indicator", "Returns for diabetes review", "Total")` per cent. For stroke, the diagnosis associated with the most dependency, review attendance falls from `{python} t("results_disease_control_by_band", "Indicator", "Returns for stroke review", "Independent")` to `{python} t("results_disease_control_by_band", "Indicator", "Returns for stroke review", "Total")` per cent among people with the diagnosis. Taking antihypertensive medication declines less than review attendance, from `{python} t("results_disease_control_by_band", "Indicator", "Takes antihypertensive medication", "Independent")` to `{python} t("results_disease_control_by_band", "Indicator", "Takes antihypertensive medication", "Total")` per cent. Haemodialysis among people with diagnosed kidney disease rises with dependency instead of falling, from `{python} t("results_disease_control_by_band", "Indicator", "Ever received haemodialysis", "Independent")` to `{python} t("results_disease_control_by_band", "Indicator", "Ever received haemodialysis", "Total")` per cent, although the denominator holds only `{python} t("results_disease_control_by_band", "Indicator", "Ever received haemodialysis", "N in denominator", 0)` people. Treatment people can continue at home holds up as function declines, but treatment requiring travel does not. Among people with the same diagnosis, review attendance falls by `{python} n("ht_control_gap", 0)` to `{python} calc("largest fall in review attendance", T("results_disease_control_by_band", "Indicator", "Returns for diabetes review", "Independent") - T("results_disease_control_by_band", "Indicator", "Returns for diabetes review", "Total"), 0)` percentage points from the independent to the totally dependent band, while household inpatient admission rises over the same range.
+
+```{python}
+#| label: fig-disease-control
+#| fig-cap: "Review and treatment among people with a diagnosis, by dependency band. Every denominator is a diagnosed population, so each line is a group with a stated clinical reason to attend. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# D.2 Returning for review, among people already diagnosed: figure, drawn by py/make_figs.py fig_disease_control().
+# Reads outputs/results_disease_control_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_disease_control())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_disease_control")
+```
+
+
+Households with a dependent older person remain engaged with the health system, and the journey is the likelier barrier (@tbl-household-facility, @fig-household-facility and @tbl-travel-time). The puskesmas, the community health centre, is the facility that most households use at every dependency level. The shares are `{python} t("results_household_facility_by_band", "Dependency band", "Independent", "Puskesmas")` per cent for households with an independent older member vs `{python} t("results_household_facility_by_band", "Dependency band", "Total", "Puskesmas")` per cent for households with a totally dependent older member. Hospital use as the main facility rises from `{python} t("results_household_facility_by_band", "Dependency band", "Independent", "Hospital")` to `{python} t("results_household_facility_by_band", "Dependency band", "Total", "Hospital")` per cent, in line with the rise in admissions. The share of households reporting no facility use stays between `{python} calc("lowest no-facility share", min(T("results_household_facility_by_band", "Dependency band", b, "No facility used") for b in ["Independent", "Mild", "Moderate", "Severe", "Total"]))` and `{python} calc("highest no-facility share", max(T("results_household_facility_by_band", "Dependency band", b, "No facility used") for b in ["Independent", "Mild", "Moderate", "Severe", "Total"]))` per cent across bands. Reported travel time to the nearest puskesmas is similar across bands, averaging `{python} t("results_travel_time_by_band", "band", "Independent", "mean", 1)` minutes in the independent band and `{python} t("results_travel_time_by_band", "band", "Total", "mean", 1)` minutes in the total band. Distance does not separate the bands. The difference between the older member's own attendance and household use points to difficulty with the journey rather than household unwillingness to seek care.
+
+```{python}
+#| label: fig-household-facility
+#| fig-cap: "Facility that the household reports using most in the past year, by dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.3 Where the household goes, and whether it goes at all: figure, drawn by py/make_figs.py fig_household_facility().
+# Reads outputs/results_household_facility_by_band.csv; the caption below it names the unit and the weighting.
+show(F.fig_household_facility())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_household_facility")
+```
+
+
+Disability service supply follows the facility network rather than local need (@tbl-disability-services and @fig-disability-services). Among older people, `{python} n("phc_disability_service_pct", 1)` per cent live in households reporting a disability service at the nearest puskesmas, and `{python} t("results_disability_services", "Indicator", "Nearest hospital provides services for people with disability", "Overall %")` per cent report such a service at the nearest hospital. Both shares are similar across dependency bands, with `{python} t("results_disability_services", "Indicator", "Nearest puskesmas provides services for people with disability", "Independent")` per cent for independent people vs `{python} t("results_disability_services", "Indicator", "Nearest puskesmas provides services for people with disability", "Total")` per cent for totally dependent people at the puskesmas. Households with a severely dependent older person are no more likely to have a nearby service than households with an independent older person. The people whose attendance falls most do not live in better-served areas.
+
+```{python}
+#| label: fig-disability-services
+#| fig-cap: "Share of older people whose household reports a disability service at the nearest facility, by dependency band. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; weighted estimates for people aged 60 and over, with household indicators carried on every household member."
+# D.4 Whether the nearest facility offers anything for disability: figure, drawn by py/make_figs.py fig_disability_services().
+# Reads outputs/results_disability_services.csv; the caption below it names the unit and the weighting.
+show(F.fig_disability_services())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_disability_services")
+```
+
+
+## Who provides daily care, and who has nobody {#sec-res-carers}
+
+Close family provide daily care for most of the severely and totally dependent, and a small group has nobody. Only the severely and totally dependent are asked who provides care, and claims data cannot show the distribution of caregivers (@tbl-caregiver and @fig-caregiver). Close family give care to `{python} n("carer_closest_family_pct", 2)` per cent, domestic workers to `{python} n("carer_domestic_worker_pct", 2)` per cent, someone trained to care for older people to `{python} n("carer_trained_elder_carer_pct", 2)` per cent and a nurse to `{python} n("carer_nurse_pct", 2)` per cent. Trained and clinical care together account for `{python} calc("trained carer and nurse together", V("carer_trained_elder_carer_pct") + V("carer_nurse_pct"))` per cent, under two per cent. A long-term-care benefit would therefore start from very little formal provision and not from an existing service to expand, because the most dependent older Indonesians receive care mainly from family members and domestic workers.
+
+```{python}
+#| label: fig-caregiver
+#| fig-cap: "Primary caregiver of the severely and totally dependent (left) and the share with no carer by household type (right). Intervals in the right panel are design based and are wide because the denominator is small. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# F.1 Who provides the daily care: figure, drawn by py/make_figs.py fig_caregiver().
+# Reads outputs/results_caregiver.csv, results_carer_by_hhtype.csv; the caption below it names the unit and the weighting.
+show(F.fig_caregiver())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_caregiver")
+```
+
+
+Among the severely and totally dependent, `{python} n("carer_no_one_pct", 2)` per cent report no carer, a weighted `{python} n("no_carer_weighted_n", 0)` people based on `{python} t("results_caregiver", "Primary caregiver", "No one", "N", 0)` unweighted respondents (@tbl-nocarer-by-band). The share is `{python} t("results_nocarer_by_band", "band", "Severe", "pct")` per cent in the severe band and `{python} t("results_nocarer_by_band", "band", "Total", "pct")` per cent in the total band. The group gives the clearest definition of unmet long-term-care need in Indonesian data, because a person unable to wash, dress or move between bed and chair without help has nobody to assist. The small number of respondents limits every figure for the group, but the pattern across characteristics is consistent enough to report (@tbl-nocarer-profile and @fig-nocarer-profile).
+
+People with no carer are more disadvantaged on every measure. The share with no health coverage is nearly twice as high, at `{python} t("results_nocarer_profile", "Group", "No carer", "Uninsured %", 1)` per cent vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "Uninsured %", 1)` per cent. More have no schooling at `{python} t("results_nocarer_profile", "Group", "No carer", "No schooling %", 1)` vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "No schooling %", 1)` per cent, live in rural areas at `{python} t("results_nocarer_profile", "Group", "No carer", "Rural %", 1)` vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "Rural %", 1)` per cent, or have no co-resident aged 18 to 59 at `{python} t("results_nocarer_profile", "Group", "No carer", "No working age co-resident %", 1)` vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "No working age co-resident %", 1)` per cent. The mean Barthel score is lower at `{python} t("results_nocarer_profile", "Group", "No carer", "Mean Barthel score", 1)` vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "Mean Barthel score", 1)`, so the group with no carer is more dependent. People with no carer also have almost no recorded diagnoses, with `{python} t("results_nocarer_profile", "Group", "No carer", "Two or more conditions %", 1)` per cent having two or more of the seven recorded conditions vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "Two or more conditions %", 1)` per cent among people with a carer. People with no carer are less than half as likely to be aged 80 or over, at `{python} t("results_nocarer_profile", "Group", "No carer", "Aged 80 and over %", 1)` vs `{python} t("results_nocarer_profile", "Group", "Has a carer", "Aged 80 and over %", 1)` per cent. A younger, more dependent group is unlikely to be healthier, so the low diagnosis count more plausibly reflects absent contact with services than absent disease. People with nobody at home are also missing from health system records. Claims data cannot show why the oldest band reaches services least. The survey suggests older people least visible to services may have nobody to take them to a clinic.
+
+```{python}
+#| label: fig-nocarer-profile
+#| fig-cap: "Characteristics of the severely and totally dependent with no carer and with a carer. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# F.2 The group with nobody: figure, drawn by py/make_figs.py fig_nocarer_profile().
+# Reads outputs/results_nocarer_profile.csv; the caption below it names the unit and the weighting.
+show(F.fig_nocarer_profile())
+
+_np = read("results_nocarer_profile.csv").set_index("Group")
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_nocarer_profile")
+```
+
+
+The caregiver question stops at the severe band, so household composition offers evidence about who might care for people in the mild and moderate bands (@tbl-no-workingage-by-band and @tbl-by-hhtype). Among dependent older Indonesians, `{python} n("dep_no_workingage_pct", 2)` per cent live in a household with no co-resident adult aged 18 to 59. The share is highest in the mild band at `{python} t("results_no_workingage_by_band", "band", "Mild", "pct")` per cent and lowest in the total band at `{python} t("results_no_workingage_by_band", "band", "Total", "pct")` per cent, with no overlap between the two intervals. The moderate and severe bands fall between the extremes, at `{python} t("results_no_workingage_by_band", "band", "Moderate", "pct")` and `{python} t("results_no_workingage_by_band", "band", "Severe", "pct")` per cent, without a steady fall across the bands. The lower total-band share is consistent with families moving a working-age adult into the household when dependency becomes total. The middle bands, however, show no gradient, and a cross-section cannot demonstrate such movement.
+
+Dependency differs little between household types. Dependency affects `{python} t("results_by_hhtype", "hh_type", "With working age adults", "pct")` per cent of older people living with at least one adult aged 18 to 59, vs `{python} t("results_by_hhtype", "hh_type", "Lives alone", "pct")` per cent living alone and `{python} t("results_by_hhtype", "hh_type", "Older people only, two or more", "pct")` per cent living only with other older people. The three intervals overlap. Older people living only with children under 18 account for just `{python} t("results_table1", "Category", "Older person with children only", "Weighted % (60+)")` per cent of the age group on the full roster. The estimate for the group is too imprecise to rank. Among the severely and totally dependent, the no-carer share is `{python} t("results_carer_by_hhtype", "hh_type", "Older people only, two or more", "pct")` per cent in older-only households with `{python} t("results_carer_by_hhtype", "hh_type", "Older people only, two or more", "n", 0)` respondents vs `{python} t("results_carer_by_hhtype", "hh_type", "With working age adults", "pct")` per cent in households with an adult aged 18 to 59 and `{python} t("results_carer_by_hhtype", "hh_type", "With working age adults", "n", 0)` respondents. The intervals overlap. Counting interviewed members only made older people living with children appear most likely to lack a carer, because the household adults had not been interviewed. The full roster identifies `{python} t("results_carer_by_hhtype", "hh_type", "Older person with children only", "n", 0)` severely dependent respondents in the group, too few for a useful estimate.
+
+```{python}
+#| label: tbl-no-workingage-by-band
+#| tbl-cap: "Share of dependent older people living in a household with no co-resident adult aged 18 to 59, by dependency band, counted from the full household roster. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# F.3 Household structure across the bands the survey does not ask: table. Share of dependent older people living in a household with no co-resident adult aged 18 to 59, by dependency band, counted from the full hou.
+# Reads outputs/results_no_workingage_by_band.csv, results_by_hhtype.csv, results_carer_by_hhtype.csv.
+_nb = read("results_no_workingage_by_band.csv").set_index("band")
+_ht = read("results_by_hhtype.csv").set_index("hh_type")
+_ch = read("results_carer_by_hhtype.csv").set_index("hh_type")
+def v(df, row, col, dp=2):
+    return f"{float(df.loc[row, col]):,.{dp}f}"
+# The sentences below state that the mild and total intervals do not overlap and that the
+# three large household types do. Stop the render if a rerun ever makes either untrue.
+assert float(_nb.loc["Total", "ci_hi"]) < float(_nb.loc["Mild", "ci_lo"])
+_big = ["With working age adults", "Lives alone", "Older people only, two or more"]
+assert max(_ht.loc[_big, "ci_lo"]) < min(_ht.loc[_big, "ci_hi"])
+tbl(read("results_no_workingage_by_band.csv"), unit="person", basis="weighted",
+    rename={"pct": "No working age co-resident %", "n_event": "N with no working age co-resident",
+            "weighted_n": "Weighted N with no working age co-resident"})
+```
+
+
+```{python}
+#| label: tbl-by-hhtype
+#| tbl-cap: "Dependency by household type, counted from the full roster of every household. Older people only means that every listed member is 60 or over, and with children only means that no member is aged 18 to 59 and at least one is under 18. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# F.3 Household structure across the bands the survey does not ask: table. Dependency by household type, counted from the full roster of every household.
+# Reads outputs/results_by_hhtype.csv.
+tbl(read("results_by_hhtype.csv"), unit="person", basis="weighted")
+```
+
+
+The household findings are consistent with households responding when dependency becomes total and with the no-carer group representing households without such a response. The household figures describe the SKI 2023 sample only, because SKI 2023 finds far more older people without a working-age co-resident than the national household survey does (@sec-sample).
+
+## Education, coverage, place and the social gradient {#sec-res-social}
+
+Dependency is higher among less educated older people, and almost all variation is between individuals rather than places. Dependency is `{python} edu("No schooling")` per cent among older people with no schooling compared with `{python} edu("Diploma")` per cent among older people with a diploma, a difference of more than a factor of two (@fig-edu-urban and @tbl-by-edu). The severe and total share is highest among people with no schooling at `{python} edu("No schooling", "severe_pct")` per cent, compared with `{python} calc("lowest severe or total share in other education groups", min(T("results_by_edu", "edu", e, "severe_pct") for e in ["Primary not completed", "Junior secondary", "Primary", "Senior secondary", "University", "Diploma"]))` to `{python} calc("highest severe or total share in other education groups", max(T("results_by_edu", "edu", e, "severe_pct") for e in ["Primary not completed", "Junior secondary", "Primary", "Senior secondary", "University", "Diploma"]))` per cent in the other groups. The education gradient appears in both urban and rural areas, as the similar urban and rural totals already implied.
+
+```{python}
+#| label: tbl-by-edu
+#| tbl-cap: "Dependency by highest education completed. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# G.1 Education: table. Dependency by highest education completed, with design based intervals.
+# Reads outputs/results_by_edu.csv.
+tbl(read("results_by_edu.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-edu-urban
+#| fig-cap: "Dependency by education in urban and rural areas. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.1 Education: figure, drawn by py/make_figs.py fig_edu_urban().
+# Reads outputs/results_edu_urban.csv; the caption below it names the unit and the weighting.
+show(F.fig_edu_urban())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_edu_urban")
+```
+
+
+Health coverage shows a different pattern (@tbl-by-insurance, @tbl-insurance-profile and @fig-insurance). Among older Indonesians, `{python} n("uninsured_pct", 2)` per cent have no health coverage. Dependency among uninsured people, at `{python} t("results_insurance_profile", "Coverage", "No coverage", "Dependent %")` per cent, is not the highest among coverage groups, compared with `{python} t("results_insurance_profile", "Coverage", "BPJS subsidised (PBI)", "Dependent %")` per cent with subsidised coverage and `{python} t("results_insurance_profile", "Coverage", "BPJS contributory", "Dependent %")` per cent with contributory coverage. The uninsured group, however, has a low recorded diagnosis burden, with `{python} t("results_insurance_profile", "Coverage", "No coverage", "Two or more conditions %")` per cent having two or more conditions compared with `{python} t("results_insurance_profile", "Coverage", "BPJS contributory", "Two or more conditions %")` per cent among people with contributory coverage. As among people with no carer, absence of coverage is associated with absence of diagnosis and not with absence of disease.
+
+```{python}
+#| label: fig-insurance
+#| fig-cap: "Dependency and diagnosis burden by health coverage. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.2 Health coverage: figure, drawn by py/make_figs.py fig_insurance().
+# Reads outputs/results_insurance_profile.csv; the caption below it names the unit and the weighting.
+show(F.fig_insurance())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_insurance")
+```
+
+
+The concentration index is negative for every outcome, so dependency is concentrated among the less educated (@tbl-equity-ci and @fig-concentration-curve). The index is `{python} n("ci_dependency", 4)` for any dependency and `{python} n("ci_severe", 4)` for severe or total dependency. The curve lies above the line of equality across the whole ranking, beyond the lowest education level. Absence of health coverage is more unequally distributed than dependency, at `{python} t("results_equity_ci", "Outcome", "No health coverage", "Concentration index", 2)`, so the people most likely to need care are somewhat more likely than average to be less educated, while people with no way to pay for care are considerably more concentrated among the less educated.
+
+```{python}
+#| label: fig-concentration-curve
+#| fig-cap: "Concentration curves of dependency on the education ranking. The curve lies above the line of equality, so dependency is disproportionately carried by the less educated. The drawn curve is the whole distribution, and the index is one number that summarises the curve. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.3 The concentration index: figure, drawn by py/make_figs.py fig_concentration_curve().
+# Reads outputs/results_concentration_curve.csv, results_equity_ci.csv; the caption below it names the unit and the weighting.
+show(F.fig_concentration_curve())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_concentration_curve")
+```
+
+
+Specific groups show where the burden lies (@tbl-subpop and @fig-subpop). People diagnosed with stroke make up a much smaller share, `{python} t("results_subpop_profiles", "Sub population", "Diagnosed stroke", "Weighted % of 60+")` per cent of the age group, but have far higher dependency, at `{python} t("results_subpop_profiles", "Sub population", "Diagnosed stroke", "Dependent %")` per cent, than any demographic category. The next highest groups are people with three or more diagnosed conditions, at `{python} t("results_subpop_profiles", "Sub population", "Three or more diagnosed conditions", "Dependent %")` per cent, and people aged 80 and over with no schooling, at `{python} t("results_subpop_profiles", "Sub population", "Aged 80 and over, no schooling", "Dependent %")` per cent. For a fixed-budget benefit, a clinical marker filters more efficiently than a social marker, while social markers identify who may struggle to reach the benefit once available. Household structure alone is not a useful marker. People with no co-resident adult aged 18 to 59 make up `{python} t("results_subpop_profiles", "Sub population", "No co-resident adult aged 18 to 59", "Weighted % of 60+")` per cent of the age group on the survey roster, a share Susenas puts far lower (@sec-sample). Dependency in the group is `{python} t("results_subpop_profiles", "Sub population", "No co-resident adult aged 18 to 59", "Dependent %")` per cent, below the rate for the whole older population.
+
+```{python}
+#| label: tbl-subpop
+#| tbl-cap: "Named sub-populations compared with the whole older population in the last row. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.4 The sub-populations carrying the burden: table. Named sub-populations vs the whole older population in the last row.
+# Reads outputs/results_subpop_profiles.csv.
+tbl(read("results_subpop_profiles.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-subpop
+#| fig-cap: "Dependency in named sub-populations. The grey bar is the whole older population. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# G.4 The sub-populations carrying the burden: figure, drawn by py/make_figs.py fig_subpop().
+# Reads outputs/results_subpop_profiles.csv; the caption below it names the unit and the weighting.
+show(F.fig_subpop())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_subpop")
+```
+
+
+Province-level dependency ranges from `{python} n("prov_lowest_pct", 2)` per cent in `{python} n("prov_lowest")` to `{python} n("prov_highest_pct", 2)` per cent in `{python} n("prov_highest")`, a range of `{python} n("prov_spread", 2)` percentage points (@fig-province-rank, @tbl-province and @fig-choropleth). The five highest provinces are Papua Tengah, Papua Pegunungan, Aceh, Papua and Riau, so high dependency extends beyond eastern Indonesia. Papua Pegunungan and Papua Tengah also have the highest severe and total shares, at `{python} t("results_province_extremes", "prov", "Papua Pegunungan", "severe_pct")` and `{python} t("results_province_extremes", "prov", "Papua Tengah", "severe_pct")` per cent. The two highest provinces have small samples, with `{python} t("results_province_extremes", "prov", "Papua Tengah", "n", 0)` respondents aged 60 and over in Papua Tengah and `{python} t("results_province_extremes", "prov", "Papua Pegunungan", "n", 0)` in Papua Pegunungan. The intervals are correspondingly wide, so the ranking orders point estimates rather than populations (@tbl-province-extremes). The other three highest provinces have between `{python} t("results_province_extremes", "prov", "Papua", "n", 0)` and `{python} t("results_province_extremes", "prov", "Aceh", "n", 0)` respondents. The map matches estimates to boundaries by province name only, because the boundary data and SKI 2023 use different official code sets for the six Papua provinces. Matching by code would assign estimates to the wrong boundaries for all six provinces and still produce a plausible-looking map.
+
+```{python}
+#| label: fig-province-rank
+#| fig-cap: "Dependency by province, with design-based intervals. Interval width tracks sample size, so the provinces at the extremes are also the provinces measured least precisely. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates with design-based 95% confidence intervals."
+# E.1 Dependency by province: figure, drawn by py/make_figs.py fig_province_rank().
+# Reads outputs/results_province.csv; the caption below it names the unit and the weighting.
+show(F.fig_province_rank())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_province_rank")
+```
+
+
+```{python}
+#| label: fig-choropleth
+#| fig-cap: "Dependency by province. Estimates are joined to the boundaries by province name and never by code. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# E.2 The geography of dependency: figure, drawn by py/make_figs.py fig_choropleth().
+# Reads outputs/results_province.csv and geo/; the caption below it names the unit and the weighting.
+show(F.fig_choropleth())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_choropleth")
+```
+
+
+Almost none of the variation in dependency lies between places (@tbl-variance-partition and @fig-variance-partition). Provinces account for `{python} n("var_between_prov", 2)` per cent of variation in individual dependency, districts within provinces for `{python} n("var_between_dist", 2)` per cent, and differences between people within districts for the remaining `{python} n("var_within", 1)` per cent. Across `{python} n("n_districts", 0)` districts with usable samples, the range is `{python} n("district_spread", 2)` percentage points, wider than the provincial range (@tbl-district). Smaller areas and samples produce a wider range whether or not underlying differences are real. A programme targeted only geographically would therefore address the smaller part of the problem.
+
+```{python}
+#| label: fig-variance-partition
+#| fig-cap: "Share of the variance in individual dependency at each level. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# E.3 Where the variation actually sits: figure, drawn by py/make_figs.py fig_variance_partition().
+# Reads outputs/results_variance_partition.csv; the caption below it names the unit and the weighting.
+show(F.fig_variance_partition())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_variance_partition")
+```
+
+
+The district-level comparison removes the association seen in individual records (@tbl-ecological-check and @fig-ecological). In individual records, older people with no schooling or incomplete primary schooling are `{python} n("eco_individual", 3)` times as likely to be dependent as other people. Comparing districts above and below the median share with low education gives a risk ratio of `{python} n("eco_district", 3)`, essentially no association. The district ratio lies just above the within-province placebo interval of `{python} t("results_ecological_check", "Estimate", "Within province placebo, 2.5th percentile", "Risk ratio", 3)` to `{python} t("results_ecological_check", "Estimate", "Within province placebo, 97.5th percentile", "Risk ratio", 3)`, with placebo mean `{python} n("eco_placebo_mean", 3)`, and both are far below the individual ratio. At district level, the individual-level gradient of `{python} calc("individual excess risk, per cent", (V("eco_individual") - 1) * 100, 0)` per cent excess risk therefore becomes close to no association, so the individual-level link is the appropriate measure. The result is consistent with the variance partition, because almost no variation in dependency lies between places.
+
+```{python}
+#| label: fig-ecological
+#| fig-cap: "Risk ratio for low education at the level of persons and at the level of districts. The shaded band is the placebo interval. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# H.2 The ecological check: figure, drawn by py/make_figs.py fig_ecological().
+# Reads outputs/results_ecological_check.csv; the caption below it names the unit and the weighting.
+show(F.fig_ecological())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_ecological")
+```
+
+
+## Comparison with the previous wave {#sec-res-waves}
+
+The change in scoring threshold accounts for most of the apparent improvement in independence between 2018 and 2023. The two reports used different thresholds (@tbl-band-rule-comparison and @fig-wave-rules). Riskesdas 2018 reported `{python} n("indep_2018_ownrule", 2)` per cent of older Indonesians independent, compared with `{python} n("indep_2023_ownrule", 2)` per cent in SKI 2023, an apparent improvement of `{python} n("naive_wave_change", 2)` percentage points in five years. Riskesdas 2018 scored the ten activities out of 20 and required the full score for independence, while SKI 2023 scores the activities out of 100 and classifies a person as independent at 80. Applying the 2023 rule to the 2018 microdata gives `{python} n("indep_2018_2023rule", 2)` per cent independent in 2018, so the like-for-like change over five years is `{python} n("like_for_like_wave_change", 2)` percentage points. The threshold accounts for `{python} n("band_rule_artefact", 2)` points of the apparent improvement. Applying the 2018 rule to the 2023 data gives `{python} n("indep_2023_2018rule", 2)` per cent independent in 2023 vs `{python} n("indep_2018_ownrule", 2)` per cent in 2018, a difference of about five points in the same direction. The like-for-like change is therefore small under either rule, and only the mismatched comparison produces a large change. An apparent rise of about twenty points in functional independence among older Indonesians between 2018 and 2023 is an artefact of the band definition. Under the 2023 rule, the underlying change is under one percentage point. The comparison does not criticise either report, because each report states the scoring used.
+
+```{python}
+#| label: tbl-band-rule-comparison
+#| tbl-cap: "Share independent in each wave read under each band rule. The diagonal is what each report printed. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.1 The two waves, and what makes them comparable: table. Each wave read under each band rule.
+# Reads outputs/waves/band_rule_comparison.csv.
+tbl(read("waves/band_rule_comparison.csv"), unit="person", basis="weighted")
+```
+
+
+```{python}
+#| label: fig-wave-rules
+#| fig-cap: "Share independent in each wave under each band rule. The upper line is each wave read under its own printed rule, and the lower line applies one rule to both. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.1 The two waves, and what makes them comparable: figure, drawn by py/make_figs.py fig_wave_rules().
+# Reads outputs/waves/band_rule_comparison.csv; the caption below it names the unit and the weighting.
+show(F.fig_wave_rules())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_wave_rules")
+```
+
+
+The same ten answers give very different bands under the two rules (@tbl-band-frames and @fig-band-frames). Independence is `{python} n("indep_2023rule", 2)` per cent under the 2023 rule vs `{python} n("indep_2018rule", 2)` per cent under the 2018 full-score rule. The mild band holds `{python} t("results_band_frames", "Band", "Mild", "Riskesdas 2018 rule rescaled, independent only at the full score")` per cent under the 2018 rule vs `{python} t("results_band_frames", "Band", "Mild", "SKI 2023 rule, independent at 80 or more")` per cent under the 2023 rule. The severe and total bands are identical under both rules.
+
+```{python}
+#| label: fig-band-frames
+#| fig-cap: "Dependency bands of the same answers under the 2023 rule and under the 2018 full-score rule. Independence shrinks when independence is defined as the full score and not as 80 out of 100. Source: Survei Kesehatan Indonesia 2023 (SKI 2023), Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# B.3.1 The two threshold rules on the same answers: figure, drawn by py/make_figs.py fig_band_frames().
+# Reads outputs/results_band_frames.csv; the caption below it names the unit and the weighting.
+show(F.fig_band_frames())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_band_frames")
+```
+
+
+A synthetic cohort separates ageing from period (@tbl-synthetic-cohort and @fig-synthetic-cohort). People aged 60 to 64 in 2018 belong to the same birth cohort as people aged 65 to 69 in 2023. Dependency in the cohort rose from `{python} n("cohort_6064_2018", 2)` per cent at ages 60 to 64 in 2018 to `{python} n("cohort_6569_2023", 2)` per cent at ages 65 to 69 five years later, a rise of `{python} n("cohort_ageing_effect", 2)` points. The 2018 cross-sectional gap between the 60 to 64 and 65 to 69 bands, `{python} calc("2018 gap between the 60-64 and 65-69 bands", TM("waves/synthetic_cohort", {"Wave": 2018, "Age band": "65-69"}, "Dependent %") - TM("waves/synthetic_cohort", {"Wave": 2018, "Age band": "60-64"}, "Dependent %"))` points, exceeded the cohort increase. The cohort therefore aged into a higher band without reaching the earlier cohort's dependency level at the same age, and the period component at fixed age is `{python} n("cohort_period_effect", 2)` points. The ageing and period effects run in opposite directions and are similar in size, so a national trend line would answer the question only by accident. The two waves are five years apart, so a single cohort comparison is a fragile basis for claims about period effects.
+
+```{python}
+#| label: fig-synthetic-cohort
+#| fig-cap: "Dependency by age band in 2018 and 2023, with the followed cohort drawn on the figure. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.2 Following a cohort across the two waves: figure, drawn by py/make_figs.py fig_synthetic_cohort().
+# Reads outputs/waves/synthetic_cohort.csv; the caption below it names the unit and the weighting.
+show(F.fig_synthetic_cohort())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_synthetic_cohort")
+```
+
+
+Dispersion across provinces widened sharply while the national figure fell slightly (@tbl-dispersion and @fig-dispersion). Under one rule, national dependency fell from `{python} t("waves/dispersion_by_wave", "Wave", 2018, "National dependent % (one rule, below 80)")` to `{python} t("waves/dispersion_by_wave", "Wave", 2023, "National dependent % (one rule, below 80)")` per cent between waves, while the provincial range grew from `{python} t("waves/dispersion_by_wave", "Wave", 2018, "Between province range")` to `{python} t("waves/dispersion_by_wave", "Wave", 2023, "Between province range")` percentage points and the coefficient of variation changed from `{python} n("disp_cv_2018", 3)` to `{python} n("disp_cv_2023", 3)`. Most of the widening reflects changes to the provinces rather than changes in the country. Indonesia had `{python} t("waves/dispersion_by_wave", "Wave", 2018, "Provinces", 0)` provinces in 2018 and `{python} t("waves/dispersion_by_wave", "Wave", 2023, "Provinces", 0)` in 2023. The four new provinces are small Papua provinces created by splitting a large province. Splitting a large unit into small ones mechanically widens the between-unit range, because estimates for small units are noisier and the true values for small units were previously averaged away. The widening is therefore an upper bound on any real divergence, and the coefficient of variation is not evidence of growing differences across the country.
+
+```{python}
+#| label: fig-dispersion
+#| fig-cap: "Range of dependency across provinces in each wave. The bar is the range across provinces, and the point is the national figure. Source: Riskesdas 2018 and Survei Kesehatan Indonesia 2023, Ministry of Health Indonesia; people aged 60 and over; weighted estimates."
+# I.3 Dispersion across the two waves: figure, drawn by py/make_figs.py fig_dispersion().
+# Reads outputs/waves/dispersion_by_wave.csv; the caption below it names the unit and the weighting.
+show(F.fig_dispersion())
+```
+
+```{python}
+#| echo: false
+#| output: asis
+# Code of the figure, printed only when ARC_SHOW_CODE is 1 (see the appendix).
+code_of("fig_dispersion")
+```
+

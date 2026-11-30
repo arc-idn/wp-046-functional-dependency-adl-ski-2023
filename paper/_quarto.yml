@@ -1,0 +1,41 @@
+project:
+  type: default
+  render:
+    - Functional_Dependency_SKI2023.qmd
+  post-render:
+    - disclosure/round3/apply_round3.py
+    - disclosure/gate.py
+lang: en-GB
+format:
+  html:
+    theme: [default, py/_arc/arc-report.scss]
+    css: [py/arc_report_quarto.css, py/paper.css]
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-title: Contents
+    grid:
+      sidebar-width: 300px
+      body-width: 880px
+      margin-width: 60px
+    number-sections: true
+    embed-resources: true
+    anchor-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    fig-width: 9
+    fig-height: 5
+    fig-format: svg
+    html-math-method: mathml
+    lightbox: true
+    include-after-body: py/mobile_toc.html
+crossref:
+  title-delim: "."
+execute:
+  echo: false
+  warning: false
+  message: false
+jupyter: python3
+bibliography: references.bib
+csl: py/apa.csl
+link-citations: true

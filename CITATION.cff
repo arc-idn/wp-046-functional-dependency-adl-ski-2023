@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Functional Dependency Among Indonesians Aged 60 and Over"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/46/"
+repository-code: "https://github.com/arc-idn/wp-046-functional-dependency-adl-ski-2023"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Aging Chronic Disease"
+abstract: "As Indonesia ages, the number of older people who need another person’s help with daily activities determines how much long-term care Indonesia must organise and finance. Claims data and household disability surveys describe care use and difficulty with functioning but rarely measure dependency, diagnosed conditions, care seeking and caregiving in the same people. The analysis measured functional dependency among Indonesians aged 60 and over and examined how dependency relates to diagnosed conditions, care seeking, informal care, place and social position."
+keywords:
+  - "Barthel Index"
+  - "activities of daily living"
+  - "functional dependency"
+  - "informal caregiving"
+  - "SKI 2023"
+  - "comorbidity"
+  - "aging"
+  - "province mapping"
+  - "household roster"
+preferred-citation:
+  type: report
+  title: "Functional Dependency Among Indonesians Aged 60 and Over"
+  authors:
+    - name: "ARC Research Center, Aging Chronic Disease"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "46"
+  volume: 1
+  issue: "3"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/46/"
+  license: CC-BY-4.0

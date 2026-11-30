@@ -1,0 +1,37 @@
+# Restricted data and anything derived from individual records never enter this repository
+data/
+*.rds
+*.RDS
+*.rda
+*.RData
+*.Rdata
+*.parquet
+*.feather
+*.fst
+*.dta
+*.sav
+*.sqlite
+*.xlsx
+*.xls
+# CSV files only inside outputs/, where every table passed the disclosure check
+*.csv
+!/outputs/**/*.csv
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+.Renviron
+.pgpass
+# Render products
+paper/outputs/
+paper/*.html
+paper/*_files/
+paper/*_cache/
+.quarto/
+# Tooling
+.Rproj.user/
+.Rhistory
+.RData
+__pycache__/
+.DS_Store
+Thumbs.db

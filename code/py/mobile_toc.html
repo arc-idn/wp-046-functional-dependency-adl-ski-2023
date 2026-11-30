@@ -1,0 +1,22 @@
+<script>
+/* On phones, Quarto hides the side contents panel. Copy the contents list into a collapsible box at the top of the main
+   text, and add a one-line hint under each chart. Nothing changes on wider screens. */
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    var toc = document.querySelector("nav#TOC"), main = document.querySelector("main.content");
+    if (toc && main) {
+      var box = document.createElement("details"); box.className = "mobile-toc";
+      var s = document.createElement("summary"); s.textContent = "Contents"; box.appendChild(s);
+      var copy = toc.cloneNode(true); copy.removeAttribute("id"); copy.id = "TOC-mobile"; box.appendChild(copy);
+      var header = document.querySelector("#title-block-header");
+      if (header && header.parentNode === main) { header.insertAdjacentElement("afterend", box); } else { main.insertBefore(box, main.firstChild); }
+    }
+    document.querySelectorAll("figure").forEach(function (f) {
+      var c = f.querySelector(":scope > figcaption");
+      if (!f.querySelector("img") || !c) return;              /* charts only, not tables */
+      var h = document.createElement("p"); h.className = "figure-hint"; h.textContent = "Swipe sideways, or tap the chart to enlarge it.";
+      c.parentNode.insertBefore(h, c);
+    });
+  }
+});
+</script>
